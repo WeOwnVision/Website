@@ -1,0 +1,20 @@
+---
+import { embedUrl, postUrl } from '../data/linkedin';
+
+interface Props {
+  urn?: string; // omitted inside the <template>; the script fills in the URLs
+  readLabel: string;
+}
+
+const { urn, readLabel } = Astro.props;
+---
+
+<div class="relative rounded-xl bg-surface-container p-space-xs overflow-hidden">
+  <iframe src={urn && embedUrl(urn)} title="LinkedIn post" loading="lazy" class="block w-full h-[420px] lg:h-[600px] rounded-lg bg-white pointer-events-none lg:pointer-events-auto" frameborder="0" allowfullscreen></iframe>
+  <a href={urn && postUrl(urn)} target="_blank" rel="noopener" class="lg:hidden absolute inset-0 flex flex-col justify-end">
+    <span class="h-24 bg-gradient-to-t from-surface-container to-transparent" aria-hidden="true"></span>
+    <span class="flex items-center justify-between min-h-[52px] px-space-md bg-surface-container font-mono text-label-md text-primary">
+      {readLabel}<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+    </span>
+  </a>
+</div>

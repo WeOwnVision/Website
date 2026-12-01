@@ -1,6 +1,7 @@
 ---
-import { embedUrl, fetchLatestPostUrns, linkedinPage } from '../data/linkedin';
+import { fetchLatestPostUrns, linkedinPage } from '../data/linkedin';
 import type { Locale } from '../i18n/content';
+import LinkedInCard from './LinkedInCard.astro';
 
 interface Props {
   locale: Locale;
@@ -8,8 +9,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = {
-  en: { eyebrow: 'From LinkedIn', title: 'Latest Updates', follow: 'Follow on LinkedIn →', empty: 'Our latest posts live on LinkedIn.' },
-  tr: { eyebrow: 'LinkedIn\'den', title: 'Son Paylaşımlar', follow: 'LinkedIn\'de takip et →', empty: 'En güncel paylaşımlarımız LinkedIn\'de.' },
+  en: { eyebrow: 'From LinkedIn', title: 'Latest Updates', follow: 'Follow on LinkedIn →', read: 'Read on LinkedIn', empty: 'Our latest posts live on LinkedIn.' },
+  tr: { eyebrow: 'LinkedIn\'den', title: 'Son Paylaşımlar', follow: 'LinkedIn\'de takip et →', read: 'LinkedIn\'de oku', empty: 'En güncel paylaşımlarımız LinkedIn\'de.' },
 }[locale];
 
 // Baked in at build time so posts show even without JS; refreshed live from /api/linkedin.json below.
@@ -22,22 +23,20 @@ try {
 ---
 
 <section id="updates" class="section-x py-space-xl md:py-16">
-  <div class="max-w-6xl mx-auto flex flex-col gap-space-lg">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+  <div class="max-w-6xl mx-auto flex flex-col gap-space-sm md:gap-space-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-0 md:gap-space-md">
       <div class="flex flex-col gap-space-xs">
         <div class="eyebrow"><span class="font-bold">02 //</span><span class="uppercase tracking-widest text-outline">{ui.eyebrow}</span></div>
         <h2 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">{ui.title}</h2>
       </div>
-      <a href={linkedinPage} target="_blank" rel="noopener" class="font-mono text-label-md text-primary hover:underline">{ui.follow}</a>
+      <a href={linkedinPage} target="_blank" rel="noopener" class="tap self-start md:self-auto font-mono text-label-md text-primary hover:underline">{ui.follow}</a>
     </div>
 
-    <div id="liPosts" data-urns={urns.join(',')} class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter items-start">
-      {urns.map((urn) => (
-        <div class="rounded-xl bg-surface-container p-space-xs overflow-hidden">
-          <iframe src={embedUrl(urn)} title="LinkedIn post" loading="lazy" class="w-full h-[600px] rounded-lg bg-white" frameborder="0" allowfullscreen></iframe>
-        </div>
-      ))}
+    <!-- Phones and tablets: swipeable previews that link out, because an interactive iframe would trap the scroll. lg+: live embeds. -->
+    <div id="liPosts" data-urns={urns.join(',')} class="swipe-row">
+      {urns.map((urn) => <LinkedInCard urn={urn} readLabel={ui.read} />)}
     </div>
+    <template id="liCard"><LinkedInCard readLabel={ui.read} /></template>
 
     <a id="liEmpty" href={linkedinPage} target="_blank" rel="noopener" class:list={['rounded-xl bg-surface-container p-space-lg flex items-center justify-between gap-space-md hover:bg-surface-container-high transition-colors', urns.length > 0 && 'hidden']}>
       <span class="text-body-md text-on-surface-variant">{ui.empty}</span>
@@ -47,24 +46,21 @@ try {
 </section>
 
 <script>
+  import { embedUrl, postUrl } from '../data/linkedin';
+
   // Swap in newer posts if any were published after the last deploy.
   const grid = document.getElementById('liPosts');
+  const template = document.getElementById('liCard') as HTMLTemplateElement | null;
   const empty = document.getElementById('liEmpty');
   fetch('/api/linkedin.json')
     .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
     .then(({ urns }: { urns: string[] }) => {
-      if (!grid || !urns?.length || urns.join(',') === grid.dataset.urns) return;
+      if (!grid || !template || !urns?.length || urns.join(',') === grid.dataset.urns) return;
       grid.replaceChildren(
         ...urns.map((urn) => {
-          const wrap = document.createElement('div');
-          wrap.className = 'rounded-xl bg-surface-container p-space-xs overflow-hidden';
-          const frame = document.createElement('iframe');
-          frame.src = `https://www.linkedin.com/embed/feed/update/${urn}`;
-          frame.title = 'LinkedIn post';
-          frame.loading = 'lazy';
-          frame.className = 'w-full h-[600px] rounded-lg bg-white';
-          frame.allowFullscreen = true;
-          wrap.append(frame);
+          const wrap = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          wrap.querySelector('iframe')!.src = embedUrl(urn);
+          wrap.querySelector('a')!.href = postUrl(urn);
           return wrap;
         }),
       );

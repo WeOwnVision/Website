@@ -35,13 +35,13 @@ const recent = hackathons.slice(0, 2);
 ---
 
 <section id="hackathons" class="section-x py-space-xl md:py-16 bg-surface-container-lowest">
-  <div class="max-w-6xl mx-auto flex flex-col gap-space-lg">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+  <div class="max-w-6xl mx-auto flex flex-col gap-space-sm md:gap-space-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-0 md:gap-space-md">
       <div class="flex flex-col gap-space-xs">
         <div class="eyebrow"><span class="font-bold">01 //</span><span class="uppercase tracking-widest text-outline">{ui.eyebrow}</span></div>
         <h2 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">{ui.title}</h2>
       </div>
-      <a href={site.github} target="_blank" rel="noopener" class="font-mono text-label-md text-primary hover:underline">{ui.archive}</a>
+      <a href={site.github} target="_blank" rel="noopener" class="tap self-start md:self-auto font-mono text-label-md text-primary hover:underline">{ui.archive}</a>
     </div>
 
     {recent.length === 0 && (
@@ -50,16 +50,16 @@ const recent = hackathons.slice(0, 2);
 
     <div class="grid grid-cols-1 gap-space-xl">
       {recent.map((h, i) => (
-        <div class="relative pb-space-md pr-space-md">
+        <div class="relative pb-space-md md:pr-space-md">
           <!-- Stacked sheets behind the card: older entries in the archive -->
-          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-xl bg-surface-container-low border border-outline-variant/30" aria-hidden="true"></div>
-          <div class="absolute inset-0 translate-x-2 translate-y-2 rounded-xl bg-surface-container-high/60 border border-outline-variant/30" aria-hidden="true"></div>
+          <div class="absolute inset-y-0 inset-x-4 md:inset-x-0 md:translate-x-4 translate-y-4 rounded-xl bg-surface-container-low border border-outline-variant/30" aria-hidden="true"></div>
+          <div class="absolute inset-y-0 inset-x-2 md:inset-x-0 md:translate-x-2 translate-y-2 rounded-xl bg-surface-container-high/60 border border-outline-variant/30" aria-hidden="true"></div>
 
           <article class="relative rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 transition-colors">
-            <button type="button" data-open={h.id} class="w-full text-left p-space-lg flex flex-col gap-space-md rounded-xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
-              <div class="flex flex-wrap items-center justify-between gap-space-xs font-mono text-label-sm">
-                <span class="text-primary uppercase font-bold tracking-widest">{String(i + 1).padStart(3, '0')} // {h.hackathon}</span>
-                <span class="flex items-center gap-space-sm">
+            <button type="button" data-open={h.id} class="w-full text-left p-5 md:p-space-lg flex flex-col gap-space-md rounded-xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <div class="flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-space-sm md:gap-space-xs font-mono text-label-sm">
+                <span lang="en" class="text-primary uppercase font-bold tracking-widest">{String(i + 1).padStart(3, '0')} // {h.hackathon}</span>
+                <span class="flex flex-wrap items-center gap-space-sm">
                   {i === 0 && <span class="px-space-sm py-space-xs rounded-full bg-surface-container-high text-tertiary">{ui.latest}</span>}
                   {h.placement && <span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center gap-1"><span class="material-symbols-outlined !text-xs">emoji_events</span>{h.placement}</span>}
                 </span>
@@ -71,27 +71,27 @@ const recent = hackathons.slice(0, 2);
               <div class="flex flex-wrap gap-space-xs font-mono text-label-sm">{h.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
               <span class="font-mono text-label-sm text-outline flex items-center gap-1">{h.date} · <span class="text-primary">{ui.details}</span><span class="material-symbols-outlined text-sm text-primary">open_in_full</span></span>
             </button>
-            <div class="px-space-lg pb-space-lg flex flex-wrap gap-space-sm font-mono text-label-sm">
+            <div class="px-5 pb-5 md:px-space-lg md:pb-space-lg grid grid-cols-2 [&>:nth-child(odd):last-child]:col-span-2 md:flex md:flex-wrap gap-space-sm font-mono text-label-sm">
               {h.links.map((l) => (
-                <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-space-md py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
+                <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] md:min-h-0 gap-1 px-space-md py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
                   <span class="material-symbols-outlined text-sm">{l.icon}</span>{l.label}
                 </a>
               ))}
             </div>
           </article>
 
-          <dialog id={`dlg-${h.id}`} data-video={h.youtubeId ?? ''} class="w-[min(56rem,calc(100vw-2rem))] max-h-[calc(100vh-2rem)] p-0 rounded-xl bg-surface-container text-on-surface border border-outline-variant/50 backdrop:bg-black/70">
-            <div class="flex items-start justify-between gap-space-md p-space-lg pb-space-md border-b border-outline-variant/30">
+          <dialog id={`dlg-${h.id}`} data-video={h.youtubeId ?? ''} class="w-full max-w-none h-dvh max-h-none md:w-[min(56rem,calc(100vw-2rem))] md:h-fit md:max-h-[calc(100vh-2rem)] p-0 md:rounded-xl overscroll-contain bg-surface-container text-on-surface md:border border-outline-variant/50 backdrop:bg-black/70">
+            <div class="sticky top-0 z-10 bg-surface-container flex items-start justify-between gap-space-md px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-space-md md:px-space-lg md:pt-space-lg border-b border-outline-variant/30">
               <div>
-                <div class="font-mono text-label-sm text-primary uppercase tracking-widest">{h.hackathon} · {h.date}</div>
+                <div lang="en" class="font-mono text-label-sm text-primary uppercase tracking-widest">{h.hackathon} · {h.date}</div>
                 <h3 class="mt-1 text-headline-md md:text-headline-lg font-bold">{h.title}</h3>
                 {h.placement && <div class="mt-1 font-mono text-label-md text-on-secondary-container">{h.placement}</div>}
               </div>
-              <button type="button" data-close class="shrink-0 w-9 h-9 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label={ui.close}>
+              <button type="button" data-close class="shrink-0 w-11 h-11 md:w-9 md:h-9 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label={ui.close}>
                 <span class="material-symbols-outlined">close</span>
               </button>
             </div>
-            <div class="p-space-lg flex flex-col gap-space-lg">
+            <div class="px-5 pt-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:p-space-lg flex flex-col gap-space-lg">
               {h.youtubeId && (
                 <div class="aspect-video w-full rounded-lg overflow-hidden bg-surface-container-lowest" data-video-slot></div>
               )}
@@ -101,7 +101,7 @@ const recent = hackathons.slice(0, 2);
               <div class="flex flex-wrap gap-space-xs font-mono text-label-sm">{h.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
               <div class="flex flex-wrap gap-space-sm font-mono text-label-sm">
                 {h.links.map((l) => (
-                  <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-space-md py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
+                  <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] md:min-h-0 gap-1 px-space-md py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors">
                     <span class="material-symbols-outlined text-sm">{l.icon}</span>{l.label}
                   </a>
                 ))}

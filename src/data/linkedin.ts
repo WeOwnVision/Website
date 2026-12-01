@@ -20,3 +20,5 @@ export async function fetchLatestPostUrns(limit = linkedinPostCount): Promise<st
 }
 
 export const embedUrl = (urn: string) => `https://www.linkedin.com/embed/feed/update/${urn}`;
+
+export const postUrl = (urn: string) => `https://www.linkedin.com/feed/update/${urn}/`;

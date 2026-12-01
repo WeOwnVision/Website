@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { dict, site, type Locale } from '../i18n/content';
 import Hackathons from './Hackathons.astro';
+import Hero from './Hero.astro';
 import LinkedInPosts from './LinkedInPosts.astro';
 import OpenSource from './OpenSource.astro';
 
@@ -18,7 +19,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
 <html lang={locale} class="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{t.htmlTitle}</title>
     <meta name="description" content={t.description} />
@@ -29,6 +30,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
     <meta name="theme-color" content="#0d0e11" />
     <link rel="alternate" hreflang="en" href={`${site.url}/`} />
     <link rel="alternate" hreflang="tr" href={`${site.url}/tr/`} />
+    <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -37,11 +39,11 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
 
   <body>
     <!-- HEADER -->
-    <header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant/30">
-      <div class="h-20 section-x flex items-center justify-between gap-space-md">
+    <header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-b pt-[env(safe-area-inset-top)] border-outline-variant/30">
+      <div class="h-[var(--header-h)] section-x flex items-center justify-between gap-space-md">
         <div class="flex items-center gap-space-lg">
           <a href={locale === 'tr' ? '/tr/' : '/'} class="flex items-center" aria-label="We Own Vision">
-            <img src="/wov-logo.png" alt="W.O.V — We Own Vision" class="h-12 w-auto" />
+            <img src="/wov-logo.png" alt="W.O.V — We Own Vision" class="h-10 md:h-12 w-auto" />
           </a>
           <div class="hidden 2xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low">
             <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
@@ -54,47 +56,39 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
           ))}
         </nav>
         <div class="flex items-center gap-space-sm">
-          <a href={t.langSwitch.href} class="px-space-sm py-space-xs rounded-lg font-mono text-label-md text-outline hover:text-primary transition-colors" hreflang={locale === 'en' ? 'tr' : 'en'}>{t.langSwitch.label}</a>
+          <a href={t.langSwitch.href} class="tap justify-center min-w-[44px] md:min-w-0 px-space-sm py-space-xs rounded-lg font-mono text-label-md text-outline hover:text-primary transition-colors" hreflang={locale === 'en' ? 'tr' : 'en'}>{t.langSwitch.label}</a>
           <a href={site.github} target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container font-mono text-label-md text-primary hover:bg-surface-container-high hover:text-on-surface transition-colors">
             <span class="material-symbols-outlined text-base">code</span>{t.githubCta}
           </a>
-          <button id="menuBtn" class="xl:hidden w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
-            <span class="material-symbols-outlined">menu</span>
+          <button id="menuBtn" class="xl:hidden w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-primary" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+            <span id="menuIcon" class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
-      <nav id="mobileNav" class="hidden xl:hidden section-x pb-space-md flex-col gap-space-xs" aria-label="Mobile">
-        {t.nav.map((item) => (
-          <a href={item.href} class="py-space-sm font-mono text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-primary">{item.label}</a>
-        ))}
+      <nav id="mobileNav" class="hidden xl:hidden absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top))] overflow-y-auto overscroll-contain section-x pt-space-md pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex-col justify-between gap-space-lg bg-surface-container-lowest border-t border-outline-variant/30" aria-label="Mobile">
+        <div class="flex flex-col divide-y divide-outline-variant/30">
+          {t.nav.map((item, i) => (
+            <a href={item.href} class="flex items-center gap-space-md py-space-md min-h-[60px] font-display text-headline-md text-on-surface active:text-primary">
+              <span class="font-mono text-label-sm text-primary">{String(i + 1).padStart(2, '0')}</span>
+              <span class="flex-1">{item.label}</span>
+              <span class="material-symbols-outlined text-outline" aria-hidden="true">arrow_forward</span>
+            </a>
+          ))}
+        </div>
+        <div class="flex flex-col gap-space-sm">
+          <a href={`mailto:${site.email}`} class="flex items-center justify-center gap-space-sm min-h-[48px] rounded-lg bg-primary-container text-on-primary font-mono text-label-md font-semibold uppercase tracking-wider">
+            <span class="material-symbols-outlined" aria-hidden="true">mail</span>{t.contact.cta}
+          </a>
+          <a href={site.github} lang="en" target="_blank" rel="noopener" class="flex items-center justify-center gap-space-sm min-h-[48px] rounded-lg bg-surface-container text-primary font-mono text-label-md uppercase tracking-wider">
+            <span class="material-symbols-outlined" aria-hidden="true">code</span>{t.githubCta}
+          </a>
+        </div>
       </nav>
     </header>
 
-    <main class="w-full pt-20">
+    <main class="w-full pt-[calc(var(--header-h)+env(safe-area-inset-top))]">
       <!-- 1. HERO -->
-      <section class="section-x pt-space-xl pb-16 md:pt-16 md:pb-24 flex flex-col items-center">
-        <div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container mb-space-xl">
-          <span class="w-2 h-2 rounded-full bg-primary"></span>
-          <span class="font-mono text-label-sm tracking-widest text-primary uppercase">{t.hero.pill}</span>
-        </div>
-
-        <div class="max-w-5xl text-center flex flex-col items-center">
-          <h1 class="text-display-xl-mobile md:text-display-xl text-on-surface">
-            {t.hero.line1} <span class="text-primary">{t.hero.line2}</span>
-          </h1>
-          <p class="mt-space-md font-mono text-label-lg md:text-headline-sm tracking-[0.3em] uppercase text-outline">{t.hero.tagline}</p>
-          <p class="mt-space-lg text-body-lg text-on-surface-variant max-w-2xl">{t.hero.body}</p>
-          <div class="flex flex-wrap items-center justify-center gap-space-md mt-space-xl">
-            <a href="#hackathons" class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-mono text-label-md uppercase tracking-wider font-semibold hover:bg-primary transition-colors">
-              <span class="material-symbols-outlined text-base">terminal</span>{t.hero.primaryCta}
-            </a>
-            <a href="#open-source" class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-surface-container text-tertiary font-mono text-label-md uppercase tracking-wider hover:bg-surface-container-high hover:text-on-surface transition-colors">
-              <span class="material-symbols-outlined text-base">code_blocks</span>{t.hero.secondaryCta}
-            </a>
-          </div>
-        </div>
-
-      </section>
+      <Hero locale={locale} />
 
       <!-- 2. HACKATHONS -->
       <Hackathons locale={locale} />
@@ -110,19 +104,20 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
         <div class="max-w-6xl mx-auto flex flex-col gap-space-lg">
           <div class="eyebrow"><span class="font-bold">{t.manifesto.index}</span><span class="uppercase tracking-widest text-outline">{t.manifesto.eyebrow}</span></div>
           <div class="rounded-xl bg-surface-container p-space-lg md:p-space-xl relative overflow-hidden">
-            <div class="absolute -right-16 -top-16 opacity-5 pointer-events-none"><span class="material-symbols-outlined !text-[240px]">public</span></div>
-            <blockquote class="text-headline-lg-mobile md:text-headline-lg text-on-surface font-display font-medium max-w-4xl relative z-10">{t.manifesto.quote}</blockquote>
+            <div class="hidden md:block absolute -right-16 -top-16 opacity-5 pointer-events-none"><span class="material-symbols-outlined !text-[240px]">public</span></div>
+            <blockquote class="text-[22px] leading-[31px] md:text-headline-lg text-on-surface font-display font-medium max-w-4xl relative z-10">{t.manifesto.quote}</blockquote>
             <div class="flex items-center gap-space-md mt-space-lg relative z-10">
-              <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center font-display font-bold text-on-primary">W</div>
+              <div class="w-10 h-10 shrink-0 rounded-full bg-primary-container flex items-center justify-center font-display font-bold text-on-primary">W</div>
               <div>
                 <div class="font-display text-headline-sm text-on-surface font-semibold">{t.manifesto.author}</div>
                 <div class="font-mono text-label-sm text-tertiary">{t.manifesto.authorNote}</div>
               </div>
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <!-- Phones: one panel with divided rows. md+: three cards. -->
+          <div class="grid grid-cols-1 md:grid-cols-3 md:gap-gutter rounded-xl md:rounded-none overflow-hidden md:overflow-visible bg-surface-container-low md:bg-transparent divide-y divide-outline-variant/30 md:divide-y-0">
             {t.manifesto.pillars.map((p) => (
-              <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between hover:bg-surface-container transition-colors">
+              <div class="md:bg-surface-container-low md:rounded-lg p-5 md:p-space-md flex flex-col justify-between md:hover:bg-surface-container transition-colors">
                 <div class="flex flex-col gap-space-xs">
                   <div class="flex items-center justify-between text-outline font-mono text-label-sm">
                     <span>{p.tag}</span><span class="material-symbols-outlined text-base text-primary">{p.icon}</span>
@@ -130,7 +125,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
                   <h3 class="text-headline-sm text-on-surface font-semibold mt-space-xs">{p.title}</h3>
                   <p class="text-body-md text-on-surface-variant">{p.body}</p>
                 </div>
-                <div class="font-mono text-label-sm text-tertiary mt-space-md bg-surface-container-lowest/50 p-space-xs rounded">{p.foot}</div>
+                <div class="font-mono text-label-sm text-primary md:text-tertiary mt-space-sm md:mt-space-md md:bg-surface-container-lowest/50 md:p-space-xs rounded">{p.foot}</div>
               </div>
             ))}
           </div>
@@ -139,7 +134,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
 
       <!-- 6. CONTACT -->
       <section id="contact" class="section-x py-space-xl md:py-16 bg-surface-container-lowest">
-        <div class="max-w-6xl mx-auto rounded-xl bg-surface-container p-space-lg md:p-space-xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+        <div class="max-w-6xl mx-auto rounded-xl md:bg-surface-container md:p-space-xl flex flex-col lg:flex-row items-stretch md:items-center justify-between gap-space-lg md:gap-space-xl">
           <div class="flex flex-col gap-space-sm max-w-xl">
             <div class="flex items-center gap-space-xs font-mono text-label-sm text-primary uppercase font-bold tracking-widest">
               <span class="material-symbols-outlined text-sm">handshake</span>{t.contact.eyebrow}
@@ -147,19 +142,19 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
             <h2 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">{t.contact.title}</h2>
             <p class="text-body-md text-on-surface-variant">{t.contact.body}</p>
             <div class="flex flex-col sm:flex-row sm:items-center gap-space-sm mt-space-md">
-              <a href={`mailto:${site.email}`} class="inline-flex items-center justify-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-mono text-label-md font-semibold uppercase tracking-wider hover:bg-primary transition-colors whitespace-nowrap">
+              <a href={`mailto:${site.email}`} class="inline-flex items-center justify-center min-h-[48px] md:min-h-0 gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary font-mono text-label-md font-semibold uppercase tracking-wider hover:bg-primary transition-colors whitespace-nowrap">
                 <span class="material-symbols-outlined text-base">mail</span>{t.contact.cta}
               </a>
-              <span class="font-mono text-label-md text-tertiary">{site.email}</span>
+              <span class="font-mono text-label-md text-tertiary text-center sm:text-left break-all">{site.email}</span>
             </div>
-            <span class="font-mono text-label-sm text-outline">{t.contact.note}</span>
+            <span class="font-mono text-label-sm text-outline text-center sm:text-left">{t.contact.note}</span>
           </div>
-          <div class="w-full lg:w-auto flex flex-col gap-space-sm bg-surface-container-lowest p-space-lg rounded-xl">
+          <div class="hidden md:flex w-full lg:w-auto flex-col gap-space-sm bg-surface-container md:bg-surface-container-lowest p-5 md:p-space-lg rounded-xl">
             <div class="font-display text-headline-sm font-semibold text-on-surface">{t.contact.hubTitle}</div>
             <p class="text-body-sm text-on-surface-variant max-w-xs">{t.contact.hubBody}</p>
             <div class="flex flex-col gap-space-xs pt-space-xs">
               {t.contact.links.map((l) => (
-                <a href={linkHref[l.key]} target="_blank" rel="noopener" class="flex items-center justify-between gap-space-lg p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors font-mono text-label-md text-primary">
+                <a href={linkHref[l.key]} target="_blank" rel="noopener" class="flex items-center justify-between gap-space-md md:gap-space-lg min-h-[48px] md:min-h-0 px-space-md py-space-sm md:px-space-sm rounded-lg md:rounded bg-surface-container-high md:bg-surface-container hover:bg-surface-container-high transition-colors font-mono text-label-md text-primary">
                   <span class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-base">{l.icon}</span>{l.label}</span>
                   <span class="text-tertiary">{l.meta}</span>
                 </a>
@@ -172,14 +167,25 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
 
     <!-- FOOTER -->
     <footer class="bg-surface-container-lowest text-on-surface-variant border-t border-outline-variant/30">
-      <div class="section-x py-space-xl">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pb-space-lg">
-          <div class="md:col-span-8 flex flex-col gap-space-sm">
-            <img src="/wov-logo.png" alt="W.O.V — We Own Vision" class="h-16 w-auto self-start" />
-            <p class="font-display text-headline-sm text-primary tracking-tight">{t.footer.motto}</p>
-            <p class="text-body-sm text-outline max-w-md">{t.footer.about}</p>
+      <div class="section-x pt-space-xl pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:pb-space-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg md:gap-gutter-lg pb-space-lg">
+          <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left gap-space-sm">
+            <img src="/wov-logo.png" alt="W.O.V — We Own Vision" class="h-14 md:h-16 w-auto" />
+            <p class="font-display text-[18px] leading-[26px] md:text-headline-sm text-primary tracking-tight">{t.footer.motto}</p>
+            <p class="hidden md:block text-body-sm text-outline max-w-md">{t.footer.about}</p>
           </div>
-          <div class="md:col-span-4 flex flex-col gap-space-xs">
+          <nav class="grid grid-cols-3 gap-space-sm md:hidden" aria-label={t.footer.commsTitle}>
+            {[
+              { href: site.github, icon: 'code', label: 'GitHub' },
+              { href: site.twitter, icon: 'alternate_email', label: 'X' },
+              { href: `mailto:${site.email}`, icon: 'mail', label: 'Mail' },
+            ].map((l) => (
+              <a href={l.href} rel="noopener" target={l.href.startsWith('http') ? '_blank' : undefined} class="flex flex-col items-center justify-center gap-space-xs min-h-[68px] rounded-lg bg-surface-container-low active:bg-surface-container-high font-mono text-label-md text-on-surface-variant">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">{l.icon}</span>{l.label}
+              </a>
+            ))}
+          </nav>
+          <div class="hidden md:flex md:col-span-4 flex-col gap-space-xs">
             <span class="font-mono text-label-md uppercase tracking-widest text-primary font-semibold mb-space-xs">{t.footer.commsTitle}</span>
             <div class="flex flex-col gap-space-xs font-mono text-label-md">
               <a href={site.github} target="_blank" rel="noopener" class="hover:text-primary transition-colors">GitHub // @WeOwnVision</a>
@@ -188,7 +194,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
             </div>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row items-center justify-between pt-space-lg gap-space-md border-t border-outline-variant/30">
+        <div class="flex flex-col sm:flex-row items-center justify-between pt-space-lg gap-space-xs sm:gap-space-md border-t border-outline-variant/30">
           <span class="font-mono text-label-sm text-outline">© {new Date().getFullYear()} {t.footer.rights}</span>
           <span class="font-mono text-label-sm text-tertiary">SYS_STATUS: OPTIMAL</span>
         </div>
@@ -198,19 +204,23 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
     <script>
       const menuBtn = document.getElementById('menuBtn');
       const mobileNav = document.getElementById('mobileNav');
-      menuBtn?.addEventListener('click', () => {
-        const open = mobileNav?.classList.toggle('hidden') === false;
+      const menuIcon = document.getElementById('menuIcon');
+      const setMenu = (open: boolean) => {
+        mobileNav?.classList.toggle('hidden', !open);
         mobileNav?.classList.toggle('flex', open);
-        menuBtn.setAttribute('aria-expanded', String(open));
+        document.documentElement.classList.toggle('menu-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        if (menuIcon) menuIcon.textContent = open ? 'close' : 'menu';
+      };
+      menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+      mobileNav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || menuBtn?.getAttribute('aria-expanded') !== 'true') return;
+        setMenu(false);
+        menuBtn.focus();
       });
-      mobileNav?.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          mobileNav.classList.add('hidden');
-          mobileNav.classList.remove('flex');
-          menuBtn?.setAttribute('aria-expanded', 'false');
-        }),
-      );
-
+      // The menu is hidden by CSS from xl up, so release the scroll lock if the window grows past it.
+      window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => e.matches && setMenu(false));
 
       // Highlight the nav item for the section in view.
       const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');

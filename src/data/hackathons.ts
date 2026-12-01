@@ -14,6 +14,7 @@ export interface HackathonEntry {
   description: string[]; // paragraphs shown in the detail view
   tags: string[];
   youtubeId?: string; // embedded in the detail view
+  image?: string; // shown inside the hero eye when this is the newest entry (about 11:6, subject centred)
   links: HackathonLink[];
 }
 
@@ -33,6 +34,7 @@ export const hackathons: HackathonEntry[] = [
     ],
     tags: ['NVIDIA Nemotron-3', 'Nebius Token Factory', 'Tavily', 'FastAPI', 'PostgreSQL + pgvector', 'Flutter'],
     youtubeId: 'pBR2M1FqAE0',
+    image: '/assets/images/projects/weownfeed-lens.webp',
     links: [
       { label: 'Live demo', href: 'https://weownfeed.vercel.app/', icon: 'open_in_new' },
       { label: 'GitHub', href: 'https://github.com/WeOwnVision/WeOwnFeed', icon: 'code' },

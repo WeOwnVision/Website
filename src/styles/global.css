@@ -3,17 +3,51 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-  body { @apply bg-background font-body text-body-md text-on-surface antialiased; overscroll-behavior: none; }
+  /* Small labels are bumped up on phones so nothing drops below 11px. */
+  :root { --label-sm: 11px; --label-md: 13px; --header-h: 4rem; --gutter-x: 1.25rem; }
+  @media (min-width: 768px) {
+    :root { --label-sm: 10px; --label-md: 12px; --header-h: 5rem; --gutter-x: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    :root { --gutter-x: 4rem; }
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; }
+  /* Page behind the mobile menu or a detail dialog must not scroll. */
+  html.menu-open, html:has(dialog[open]) { overflow: hidden; }
+  body { @apply bg-background font-body text-body-md text-on-surface antialiased; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
   h1, h2, h3, h4 { @apply font-display; }
 }
 
 @layer components {
-  .section-x { @apply px-margin-sm md:px-margin lg:px-margin-lg; }
+  .section-x {
+    padding-left: max(var(--gutter-x), env(safe-area-inset-left));
+    padding-right: max(var(--gutter-x), env(safe-area-inset-right));
+  }
+  /* Text links get a 44px touch target on phones without changing the desktop layout. */
+  .tap { @apply inline-flex items-center min-h-[44px] md:min-h-0; }
+  /* Horizontal swipe row on phones and tablets; a normal grid from lg up. */
+  .swipe-row {
+    @apply flex gap-space-md overflow-x-auto snap-x snap-mandatory lg:grid lg:grid-cols-3 lg:gap-gutter lg:items-start lg:overflow-visible;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { @apply shrink-0 snap-start w-[86%] md:w-[46%] lg:w-auto; }
+  .swipe-row > :only-child { @apply w-full lg:w-auto; }
+  @media (max-width: 1023px) {
+    .swipe-row {
+      margin-inline: calc(var(--gutter-x) * -1);
+      padding-inline: var(--gutter-x);
+      scroll-padding-inline: var(--gutter-x);
+    }
+  }
   .eyebrow { @apply flex items-center gap-space-sm font-mono text-label-md text-primary; }
   .tag { @apply px-space-sm py-space-xs rounded bg-surface-container-high text-tertiary; }
   .card-lift { @apply transition-transform duration-200 hover:-translate-y-0.5; }
 }
 
 .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 ::selection { background: #f0be80; color: #462a00; }

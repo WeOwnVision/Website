@@ -37,14 +37,14 @@ const ui = {
 ---
 
 <section id="open-source" class="section-x py-space-xl md:py-16 bg-surface-container-lowest">
-  <div class="max-w-6xl mx-auto flex flex-col gap-space-lg">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+  <div class="max-w-6xl mx-auto flex flex-col gap-space-sm md:gap-space-lg">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-0 md:gap-space-md">
       <div class="flex flex-col gap-space-xs">
         <div class="eyebrow"><span class="font-bold">03 //</span><span class="uppercase tracking-widest text-outline">{ui.eyebrow}</span></div>
         <h2 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">{ui.title}</h2>
         <p class="text-body-md text-on-surface-variant max-w-2xl">{ui.body}</p>
       </div>
-      <a href={site.github} target="_blank" rel="noopener" class="font-mono text-label-md text-primary hover:underline shrink-0">{ui.org}</a>
+      <a href={site.github} target="_blank" rel="noopener" class="tap self-start md:self-auto font-mono text-label-md text-primary hover:underline shrink-0">{ui.org}</a>
     </div>
 
     <div class="rounded-xl bg-surface-container-low border border-outline-variant/30 overflow-hidden">
@@ -80,7 +80,7 @@ const ui = {
 
       const main = el('div', 'flex-1 min-w-0');
       const head = el('div', 'flex flex-wrap items-center gap-space-sm');
-      const name = el('a', 'font-display text-headline-sm font-semibold text-on-surface group-hover:text-primary transition-colors break-all', r.name);
+      const name = el('a', 'tap font-display text-headline-sm font-semibold text-on-surface group-hover:text-primary transition-colors break-all', r.name);
       name.href = r.url;
       name.target = '_blank';
       name.rel = 'noopener';
@@ -93,7 +93,7 @@ const ui = {
         main.append(tags);
       }
 
-      const meta = el('div', 'flex flex-wrap items-center gap-space-md font-mono text-label-sm text-outline shrink-0');
+      const meta = el('div', 'flex flex-wrap items-center gap-x-space-md gap-y-space-sm font-mono text-label-sm text-outline shrink-0');
       if (r.language) {
         const lang = el('span', 'flex items-center gap-1 text-on-surface-variant');
         lang.append(el('span', 'w-2 h-2 rounded-full bg-primary-container'), document.createTextNode(r.language));
@@ -106,7 +106,7 @@ const ui = {
       meta.append(stars, forks);
       if (r.pushedAt) meta.append(el('span', '', `${ui.updated} ${fmt.format(new Date(r.pushedAt))}`));
       if (r.homepage) {
-        const live = el('a', 'flex items-center gap-1 px-space-sm py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors');
+        const live = el('a', 'flex items-center justify-center gap-1 min-h-[44px] md:min-h-0 px-space-md md:px-space-sm py-space-xs rounded bg-surface-container-highest text-primary hover:bg-primary-container hover:text-on-primary transition-colors');
         live.href = r.homepage;
         live.target = '_blank';
         live.rel = 'noopener';

@@ -1,0 +1,427 @@
+---
+import { hackathons } from '../data/hackathons';
+import { dict, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dict[locale].hero;
+
+// The lens shows the newest hackathon: raw data in the white of the eye, finished product in the iris.
+const latest = hackathons[0];
+const raw = latest
+  ? JSON.stringify({ event: latest.hackathon, project: latest.title, track: latest.placement, stack: latest.tags, links: latest.links.map((l) => l.href) }).repeat(10)
+  : '';
+const panels = t.focus.map((f, i) => ({
+  ...f,
+  title: i === 0 && latest ? latest.title : f.title,
+  eyebrow: i === 0 && latest ? latest.hackathon : f.eyebrow,
+}));
+---
+
+<section id="hero" class="hero relative overflow-hidden section-x flex flex-col items-center justify-center pt-space-md pb-space-xl md:pb-16">
+  <canvas data-field class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+  <button type="button" data-stage class="stage relative block w-full max-w-[860px] rounded-xl cursor-pointer select-none" aria-label={t.eyeLabel}>
+    <!-- Vector redraw of wov_logo.jpg; same coordinates as the 640px original. -->
+    <svg data-logo viewBox="82 170 470 320" class="absolute inset-0 w-full h-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="wovSteel" x1="0" y1="176" x2="0" y2="412" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f1f0f4" />
+          <stop offset="1" stop-color="#96949b" />
+        </linearGradient>
+        <clipPath id="wovAlmond"><path data-almond-clip d="M293 295C319.2 268.3 363.8 268.3 390 295C363.8 321.7 319.2 321.7 293 295Z" /></clipPath>
+      </defs>
+      <g fill="url(#wovSteel)">
+        <path d="M106.5 176H145.5L162 296L178.5 176H204L221.7 296L237.5 176H276L244 411.5H206L191.5 310L178 411.5H140Z" />
+        <rect x="259" y="393" width="19" height="18.5" />
+        <rect x="285" y="176" width="113" height="235.5" rx="23" />
+        <rect x="405" y="393" width="19" height="18.5" />
+        <path d="M407.5 176H446L465.5 325L484 176H522.5L489.5 411.5H440Z" />
+      </g>
+      <text x="317" y="484" text-anchor="middle" textLength="460" lengthAdjust="spacingAndGlyphs" letter-spacing="5" font-size="42" font-weight="600" fill="#e3e2e6" class="font-display">WE OWN VISION</text>
+      <rect x="326" y="215" width="31" height="158" fill="#121316" />
+      <path data-almond d="M293 295C319.2 268.3 363.8 268.3 390 295C363.8 321.7 319.2 321.7 293 295Z" fill="#121316" />
+      <g clip-path="url(#wovAlmond)">
+        <g data-iris>
+          <path data-iris-shape d="M-26.5 0C-12.2 -14.7 12.2 -14.7 26.5 0C12.2 14.7 -12.2 14.7 -26.5 0Z" fill="#f0be80" />
+          <circle data-pupil r="4.5" fill="#121316" />
+        </g>
+      </g>
+    </svg>
+
+    <span data-lens class="lens absolute inset-0 block invisible" aria-hidden="true">
+      <span class="absolute inset-0 block bg-surface-container-lowest">
+        <span data-view="0" class="raw">{raw}</span>
+        <span data-view="1" data-repos-raw class="raw" hidden>{`github.com/WeOwnVision `.repeat(60)}</span>
+        <span data-view="2" class="raw" hidden>{t.learn.texture.repeat(120)}</span>
+      </span>
+      <span data-fine class="fine-layer absolute inset-0 block">
+        <span data-view="0" class="view fine">
+          {latest?.image ? <img src={latest.image} alt="" width="1100" height="600" decoding="async" class="shot" /> : <span>{latest?.title}</span>}
+        </span>
+        <span data-view="1" data-repos class="view fine" hidden>github.com/WeOwnVision</span>
+        <span data-view="2" class="view fine" hidden>{t.learn.lines.map((line) => <span>{line}</span>)}</span>
+      </span>
+      <span data-ring class="ring-mark absolute left-0 top-0 rounded-full"></span>
+    </span>
+    <svg data-outline class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"><path fill="none" stroke="#f0be80" stroke-width="2" stroke-linejoin="round" opacity="0" /></svg>
+  </button>
+
+  <p data-text class="relative mt-space-sm h-6 font-mono text-label-md text-primary text-center" aria-hidden="true">
+    <span data-hint="idle"><span class="for-mouse">{t.hint.mouse}</span><span class="for-touch">{t.hint.touch}</span></span>
+    <span data-hint="open" hidden><span class="for-mouse">{t.hint.openMouse}</span><span class="for-touch">{t.hint.openTouch}</span></span>
+  </p>
+
+  <div data-text class="relative w-full max-w-5xl flex flex-col items-center text-center">
+    <h1 class="hero-title mt-space-sm flex flex-wrap justify-center text-on-surface font-bold">
+      {panels.map((p, i) => (
+        <button type="button" data-focus={i} aria-pressed="false" aria-controls={`hero-panel-${i}`} class="word">{p.word}</button>
+      ))}
+    </h1>
+
+    <!-- All panels share one grid cell, so switching never moves the page. -->
+    <div class="grid w-full max-w-2xl mt-space-md" aria-live="polite">
+      <div data-panel="-1" class="panel">
+        <p class="font-mono text-label-md tracking-wide uppercase text-outline">{t.pill}</p>
+        <p class="text-[16px] leading-[26px] md:text-body-lg text-on-surface-variant">{t.body}</p>
+        <div class="actions">
+          <a href="#hackathons" class="btn btn-main"><span class="material-symbols-outlined" aria-hidden="true">terminal</span>{t.primaryCta}</a>
+          <a href="#open-source" class="btn btn-alt"><span class="material-symbols-outlined" aria-hidden="true">code_blocks</span>{t.secondaryCta}</a>
+        </div>
+      </div>
+      {panels.map((p, i) => (
+        <div data-panel={i} id={`hero-panel-${i}`} class="panel off">
+          <p lang={i === 0 ? 'en' : undefined} class="font-mono text-label-md tracking-wide uppercase text-outline">{p.eyebrow}</p>
+          <p class="text-[16px] leading-[26px] md:text-body-lg text-on-surface-variant"><strong data-title={i} class="text-on-surface font-semibold">{p.title}</strong> <span data-sep>·</span> {p.body}</p>
+          <div class="actions">
+            <a href={p.href} class="btn btn-main">{p.cta}<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
+            <button type="button" data-close-eye class="btn btn-alt">{t.closeEye}</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { min-height: calc(100svh - var(--header-h)); }
+  .stage { aspect-ratio: 3 / 2; max-height: 46svh; min-height: 190px; touch-action: pan-y; container-type: inline-size; -webkit-touch-callout: none; }
+  .stage:focus-visible { outline: 2px solid #f0be80; outline-offset: 4px; }
+  @media (min-width: 640px) { .stage { aspect-ratio: 2 / 1; } }
+
+  .view { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35em; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: max(10px, calc(var(--r, 80px) * 0.125)); line-height: 1.35; transform: translate(var(--ix, 0), var(--iy, 0)); }
+  .view > span { max-width: calc(var(--r, 80px) * 1.75); }
+  .view[hidden], .raw[hidden] { display: none; }
+  .raw { position: absolute; inset: 0; overflow: hidden; color: #9c8e81; opacity: 0.55; font-family: 'JetBrains Mono', monospace; font-size: clamp(9px, 1.5cqw, 12px); line-height: 1.65; text-align: left; word-break: break-all; }
+  .fine-layer { background: #07090c; }
+  /* The shot trails the iris, so moving the eye explores it. */
+  .shot { width: calc(var(--r, 80px) * 2.45); height: auto; max-width: none; transform: translate(calc(var(--ix, 0px) * -0.2), calc(var(--iy, 0px) * -0.2)); -webkit-mask-image: radial-gradient(closest-side, #000 75%, transparent); mask-image: radial-gradient(closest-side, #000 75%, transparent); }
+  .fine { color: #f0be80; font-weight: 600; }
+  .fine[data-view='2'] { gap: 0; font-family: 'Space Grotesk', sans-serif; font-size: calc(var(--r, 80px) * 0.21); line-height: 1.2; }
+  .ring-mark { border: 2px solid #f0be80; will-change: transform; }
+
+  .hero-title { column-gap: 0.28em; font-size: clamp(30px, 9.2vw, 40px); line-height: 1.15; letter-spacing: -0.02em; }
+  @media (min-width: 768px) { .hero-title { font-size: clamp(44px, 5vw, 60px); } }
+  .word { font: inherit; letter-spacing: inherit; white-space: nowrap; min-height: 44px; border-radius: 4px; transition: color 0.2s; }
+  .word:last-child, .word[aria-pressed='true'] { color: #f0be80; }
+  .word:focus-visible { outline: 2px solid #f0be80; outline-offset: 2px; }
+  .open .word[aria-pressed='false'] { color: #7a7067; }
+  @media (hover: hover) { .word:hover, .open .word[aria-pressed='false']:hover { color: #ffddb7; } }
+
+  .panel { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; transition: opacity 0.2s; }
+  .panel.off { opacity: 0; visibility: hidden; }
+  .actions { width: 100%; margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 48px; padding: 0.5rem 1.5rem; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: var(--label-md); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: background-color 0.15s, color 0.15s; }
+  .btn .material-symbols-outlined { font-size: 18px; }
+  .btn-main { background: #c3955b; color: #462a00; }
+  .btn-alt { background: #1f1f23; color: #dec1b0; }
+  @media (hover: hover) { .btn-main:hover { background: #f0be80; } .btn-alt:hover { background: #292a2d; color: #e3e2e6; } }
+  @media (min-width: 640px) { .actions { flex-direction: row; justify-content: center; } }
+
+  .for-touch { display: none; }
+  @media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+</style>
+
+<script>
+  import type { Repo } from '../pages/api/repos.json';
+
+  const hero = document.getElementById('hero')!;
+  const $ = <T extends Element>(sel: string) => hero.querySelector(sel) as T;
+  const $$ = <T extends Element>(sel: string) => [...hero.querySelectorAll(sel)] as T[];
+
+  const stage = $<HTMLButtonElement>('[data-stage]');
+  const logo = $<SVGSVGElement>('[data-logo]');
+  const almond = $<SVGPathElement>('[data-almond]');
+  const almondClip = $<SVGPathElement>('[data-almond-clip]');
+  const iris = $<SVGGElement>('[data-iris]');
+  const irisShape = $<SVGPathElement>('[data-iris-shape]');
+  const pupil = $<SVGCircleElement>('[data-pupil]');
+  const lens = $<HTMLElement>('[data-lens]');
+  const fine = $<HTMLElement>('[data-fine]');
+  const ring = $<HTMLElement>('[data-ring]');
+  const outline = $<SVGPathElement>('[data-outline] path');
+  const canvas = $<HTMLCanvasElement>('[data-field]');
+  const ctx = canvas.getContext('2d');
+  const words = $$<HTMLButtonElement>('[data-focus]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+  // Pointed eye shape: half width a, half height b.
+  const eye = (x: number, y: number, a: number, b: number) => {
+    const n = (v: number) => v.toFixed(2);
+    const c = a * 0.46;
+    const h = (b * 4) / 3;
+    return `M${n(x - a)} ${n(y)}C${n(x - c)} ${n(y - h)} ${n(x + c)} ${n(y - h)} ${n(x + a)} ${n(y)}C${n(x + c)} ${n(y + h)} ${n(x - c)} ${n(y + h)} ${n(x - a)} ${n(y)}Z`;
+  };
+
+  // --- Layout (all in stage/hero pixels, measured on resize only) ---
+  const VIEW = { x: 82, y: 170, w: 470, h: 320 };
+  const EYE = { x: 341.5, y: 295, a: 48.5, b: 20 };
+  let W = 1, H = 1, scale = 1, ex = 0, ey = 0, openA = 1, openB = 1, irisR = 1;
+  let stageX = 0, stageY = 0, heroW = 1, heroH = 1;
+  let dashes: { x: number; y: number; k: number }[] = [];
+
+  const measure = () => {
+    const hr = hero.getBoundingClientRect();
+    const sr = stage.getBoundingClientRect();
+    if (!sr.width || !sr.height) return;
+    heroW = hr.width; heroH = hr.height;
+    W = sr.width; H = sr.height;
+    stageX = sr.left - hr.left; stageY = sr.top - hr.top;
+    scale = Math.min(W / VIEW.w, H / VIEW.h);
+    ex = (W - VIEW.w * scale) / 2 + (EYE.x - VIEW.x) * scale;
+    ey = (H - VIEW.h * scale) / 2 + (EYE.y - VIEW.y) * scale;
+    openB = H / 2 - 4;
+    openA = Math.min(W / 2 - 4, openB * 2.4);
+    openB = Math.min(openB, openA * 0.66);
+    irisR = openB * 0.74;
+    lens.style.setProperty('--r', `${irisR}px`);
+    ring.style.width = ring.style.height = `${irisR * 2}px`;
+
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(heroW * dpr);
+    canvas.height = Math.round(heroH * dpr);
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Field of dashes that all look at the pointer; kept off the logo and the copy.
+    const step = heroW < 768 ? 34 : 46;
+    const boxes = [
+      { l: stageX + (W - VIEW.w * scale) / 2, t: stageY, r: stageX + (W + VIEW.w * scale) / 2, b: stageY + H },
+      ...$$<HTMLElement>('[data-text]').map((el) => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left - hr.left, t: r.top - hr.top, r: r.right - hr.left, b: r.bottom - hr.top };
+      }),
+    ];
+    dashes = [];
+    for (let y = step / 2; y < heroH; y += step) {
+      for (let x = (heroW % step) / 2 + step / 2; x < heroW; x += step) {
+        const gap = Math.min(...boxes.map((b) => Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b))));
+        const k = clamp((gap - 6) / 60, 0, 1);
+        if (k > 0) dashes.push({ x, y, k });
+      }
+    }
+  };
+
+  // --- State ---
+  let mode = -1; // -1: logo, 0..2: Build / Try / Learn
+  let open = 0;
+  let lid = reduced.matches ? 1 : 0;
+  let lidTarget = 1;
+  let pointer: { x: number; y: number } | null = null; // viewport px
+  let wander = { x: 0, y: 0 }; // -1..1
+  let nextWander = 0;
+  let nextBlink = 3500;
+  let ripple = -1;
+  let gx = 0, gy = 0; // smoothed gaze, hero px
+  let last = 0;
+  let timer = 0;
+
+  const showView = (m: number) => {
+    if (m >= 0) $$<HTMLElement>('[data-view]').forEach((v) => (v.hidden = v.dataset.view !== String(m)));
+  };
+
+  const setMode = (m: number) => {
+    if (m === mode) m = -1;
+    const wasOpen = mode >= 0;
+    mode = m;
+    hero.classList.toggle('open', m >= 0);
+    words.forEach((w, i) => w.setAttribute('aria-pressed', String(i === m)));
+    $$<HTMLElement>('[data-panel]').forEach((p) => p.classList.toggle('off', p.dataset.panel !== String(m)));
+    $$<HTMLElement>('[data-hint]').forEach((h) => (h.hidden = (h.dataset.hint === 'open') !== m >= 0));
+    ripple = 0;
+    clearTimeout(timer);
+    if (wasOpen && m >= 0 && !reduced.matches) {
+      // Blink, and swap what the eye sees while it is shut.
+      lidTarget = 0;
+      timer = window.setTimeout(() => { showView(m); lidTarget = 1; }, 150);
+    } else {
+      lidTarget = 1;
+      showView(m);
+    }
+  };
+
+  stage.addEventListener('click', () => setMode(mode === 2 ? -1 : mode + 1));
+  words.forEach((w, i) => w.addEventListener('click', () => setMode(i)));
+  $$('[data-close-eye]').forEach((b) =>
+    b.addEventListener('click', () => {
+      setMode(-1);
+      stage.focus({ preventScroll: true });
+    }),
+  );
+  hero.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode >= 0) setMode(-1); });
+
+  // Passive listeners only: the page always scrolls normally.
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  document.addEventListener('mouseleave', () => { pointer = null; });
+  const touch = (e: TouchEvent) => { pointer = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
+  hero.addEventListener('touchstart', touch, { passive: true });
+  hero.addEventListener('touchmove', touch, { passive: true });
+  const release = () => { pointer = null; nextWander = 0; };
+  hero.addEventListener('touchend', release, { passive: true });
+  hero.addEventListener('touchcancel', release, { passive: true });
+
+  // --- Drawing ---
+  function draw(now: number) {
+    const still = reduced.matches;
+    const dt = Math.min(now - last || 16, 50);
+    last = now;
+    const ease = (rate: number) => 1 - Math.exp(-dt * rate);
+    // Reduced motion: the eye still answers the pointer, but nothing moves on its own.
+    if (still) { open = mode >= 0 ? 1 : 0; lid = lidTarget = 1; ripple = -1; wander = { x: 0, y: 0 }; }
+    const box = hero.getBoundingClientRect();
+
+    if (!still && now > nextWander) {
+      wander = { x: Math.random() * 1.6 - 0.8, y: Math.random() * 1.2 - 0.6 };
+      nextWander = now + 1100 + Math.random() * 1500;
+    }
+    if (!still && mode < 0 && now > nextBlink) {
+      lidTarget = 0;
+      nextBlink = now + 3500 + Math.random() * 3500;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (lidTarget = 1), 120);
+    }
+
+    open += ((mode >= 0 ? 1 : 0) - open) * ease(0.009);
+    lid += (lidTarget - lid) * ease(0.022);
+    if (Math.abs((mode >= 0 ? 1 : 0) - open) < 0.001) open = mode >= 0 ? 1 : 0;
+
+    const cx = stageX + mix(ex, W / 2, open);
+    const cy = stageY + mix(ey, H / 2, open);
+    const tx = pointer ? pointer.x - box.left : cx + wander.x * W * 0.4;
+    const ty = pointer ? pointer.y - box.top : cy + wander.y * H * 0.4;
+    if (gx === 0 && gy === 0) { gx = cx; gy = cy; }
+    gx += (tx - gx) * ease(pointer ? 0.014 : 0.006);
+    gy += (ty - gy) * ease(pointer ? 0.014 : 0.006);
+
+    // The eye inside the logo: follows the gaze and opens wider as the pointer gets close.
+    const dx = gx - (stageX + ex);
+    const dy = gy - (stageY + ey);
+    const dist = Math.hypot(dx, dy) || 1;
+    const near = pointer ? clamp(1 - dist / (W * 0.6), 0, 1) : 0;
+    const reach = Math.min(dist / (W * 0.35), 1);
+    const b = Math.max((EYE.b + 12 * near) * lid, 0.6);
+    const d = eye(EYE.x, EYE.y, EYE.a, b);
+    almond.setAttribute('d', d);
+    almondClip.setAttribute('d', d);
+    iris.setAttribute('transform', `translate(${EYE.x + (dx / dist) * reach * 17} ${EYE.y + (dy / dist) * reach * 6})`);
+    irisShape.setAttribute('d', eye(0, 0, 26.5 - 5 * near, 11 + 8 * near));
+    pupil.setAttribute('r', String(4.5 + 3 * near));
+    logo.style.opacity = String(1 - open * 0.93);
+
+    // The opened eye: raw data in the white, finished work in the iris.
+    if (open > 0.005) {
+      const a = mix(EYE.a * scale, openA, open);
+      const h = Math.max(mix(EYE.b * scale, openB, open) * lid, 1);
+      const x = cx - stageX;
+      const y = cy - stageY;
+      const path = eye(x, y, a, h);
+      const clip = `path("${path}")`;
+      lens.style.visibility = 'visible';
+      lens.style.opacity = String(clamp(open * 3, 0, 1));
+      lens.style.clipPath = clip;
+      lens.style.setProperty('-webkit-clip-path', clip);
+      outline.setAttribute('d', path);
+      outline.setAttribute('opacity', String(clamp(open * 2, 0, 1)));
+      const r = irisR * open;
+      // Keep the iris where the lids cannot cover its text: less vertical travel towards the corners.
+      const rx = Math.max(a - irisR, 0) * 0.55;
+      const ix = clamp(gx - stageX, x - rx, x + rx);
+      const ry = openB * 0.24 * (1 - 0.75 * (rx ? Math.abs(ix - x) / rx : 0));
+      const iy = clamp(gy - stageY, y - ry, y + ry);
+      fine.style.clipPath = `circle(${r.toFixed(1)}px at ${ix.toFixed(1)}px ${iy.toFixed(1)}px)`;
+      lens.style.setProperty('--ix', `${(ix - W / 2).toFixed(1)}px`);
+      lens.style.setProperty('--iy', `${(iy - H / 2).toFixed(1)}px`);
+      ring.style.transform = `translate(${(ix - irisR).toFixed(1)}px, ${(iy - irisR).toFixed(1)}px) scale(${open.toFixed(3)})`;
+    } else if (lens.style.visibility !== 'hidden') {
+      lens.style.visibility = 'hidden';
+      outline.setAttribute('opacity', '0');
+    }
+
+    if (ctx) {
+      ctx.clearRect(0, 0, heroW, heroH);
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 1.5;
+      if (ripple >= 0) {
+        ripple += dt * 0.9;
+        if (ripple > Math.hypot(heroW, heroH)) ripple = -1;
+      }
+      for (const p of dashes) {
+        const vx = gx - p.x;
+        const vy = gy - p.y;
+        const l = Math.hypot(vx, vy) || 1;
+        const close = clamp(1 - l / 420, 0, 1);
+        const wave = ripple >= 0 ? clamp(1 - Math.abs(Math.hypot(p.x - cx, p.y - cy) - ripple) / 90, 0, 1) : 0;
+        const len = 3.5 + close * 5 + wave * 4;
+        ctx.globalAlpha = p.k * clamp(0.32 + close * 0.6 + wave * 0.6, 0, 0.9);
+        ctx.strokeStyle = close + wave > 0.12 ? '#f0be80' : '#9c8e81';
+        ctx.beginPath();
+        ctx.moveTo(p.x - (vx / l) * len, p.y - (vy / l) * len);
+        ctx.lineTo(p.x + (vx / l) * len, p.y + (vy / l) * len);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // --- Loop: only while the hero is on screen and the tab is visible ---
+  let raf = 0;
+  let visible = true;
+  const tick = (now: number) => {
+    draw(now);
+    raf = requestAnimationFrame(tick);
+  };
+  const sync = () => {
+    cancelAnimationFrame(raf);
+    if (visible && !document.hidden) raf = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hero);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+  const resize = new ResizeObserver(() => { measure(); draw(performance.now()); });
+  resize.observe(hero);
+  resize.observe(stage);
+
+  // "Try" looks at the live repositories.
+  fetch('/api/repos.json')
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then(({ repos }: { repos: Repo[] }) => {
+      if (!repos?.length) return;
+      $$<HTMLElement>('[data-repos]').forEach((view) =>
+        view.replaceChildren(
+          ...repos.slice(0, 3).map((r) => {
+            const row = document.createElement('span');
+            row.textContent = `${r.name.length > 18 ? `${r.name.slice(0, 17)}…` : r.name} ★ ${r.stars}`;
+            return row;
+          }),
+        ),
+      );
+      const text = `${JSON.stringify(repos.slice(0, 6).map(({ name, description, language, pushedAt }) => ({ name, description, language, pushedAt })))} `;
+      $<HTMLElement>('[data-repos-raw]').textContent = text.repeat(Math.ceil(2600 / text.length));
+      $<HTMLElement>('[data-title="1"]').textContent = repos[0].name;
+    })
+    .catch(() => {});
+</script>

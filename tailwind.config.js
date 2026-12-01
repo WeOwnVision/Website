@@ -43,8 +43,8 @@ export default {
         'body-md': ['15px', { lineHeight: '24px' }],
         'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.005em' }],
         'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
-        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
+        'label-md': ['var(--label-md)', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '500' }],
+        'label-sm': ['var(--label-sm)', { lineHeight: '14px', letterSpacing: '0.08em', fontWeight: '600' }],
       },
       borderRadius: { DEFAULT: '0.125rem', lg: '0.25rem', xl: '0.5rem' },
       spacing: {
