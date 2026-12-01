@@ -25,11 +25,11 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
     <meta name="description" content={t.description} />
     <meta property="og:title" content={t.htmlTitle} />
     <meta property="og:description" content={t.description} />
-    <meta property="og:url" content={site.url} />
+    <meta property="og:url" content={locale === 'tr' ? site.url : `${site.url}/en/`} />
     <meta property="og:image" content={`${site.url}/wov-logo.png`} />
     <meta name="theme-color" content="#0d0e11" />
-    <link rel="alternate" hreflang="en" href={`${site.url}/`} />
-    <link rel="alternate" hreflang="tr" href={`${site.url}/tr/`} />
+    <link rel="alternate" hreflang="en" href={`${site.url}/en/`} />
+    <link rel="alternate" hreflang="tr" href={`${site.url}/`} />
     <link rel="alternate" hreflang="x-default" href={`${site.url}/`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@ const linkHref = { github: site.github, twitter: site.twitter } as const;
     <header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-b pt-[env(safe-area-inset-top)] border-outline-variant/30">
       <div class="h-[var(--header-h)] section-x flex items-center justify-between gap-space-md">
         <div class="flex items-center gap-space-lg">
-          <a href={locale === 'tr' ? '/tr/' : '/'} class="flex items-center" aria-label="We Own Vision">
+          <a href={locale === 'tr' ? '/' : '/en/'} class="flex items-center" aria-label="We Own Vision">
             <img src="/wov-logo.png" alt="W.O.V — We Own Vision" class="h-10 md:h-12 w-auto" />
           </a>
           <div class="hidden 2xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low">

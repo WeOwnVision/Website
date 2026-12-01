@@ -25,7 +25,7 @@ export const dict = {
     ],
     statusPill: 'Training for the next hackathon season',
     githubCta: 'GitHub',
-    langSwitch: { label: 'TR', href: '/tr/' },
+    langSwitch: { label: 'TR', href: '/' },
     hero: {
       pill: 'From anywhere to the global leaderboards',
       focus: [
@@ -90,16 +90,16 @@ export const dict = {
     ],
     statusPill: 'Yeni hackathon sezonuna hazırlanıyoruz',
     githubCta: 'GitHub',
-    langSwitch: { label: 'EN', href: '/' },
+    langSwitch: { label: 'EN', href: '/en/' },
     hero: {
       pill: 'Her yerden küresel sıralamalara',
       focus: [
-        { word: 'Üretiriz.', eyebrow: 'Son hackathon', title: 'Hackathon projeleri', body: 'son hackathon projemiz. Ham veri girer, çalışan ürün çıkar.', cta: 'Projeyi gör', href: '#hackathons' },
-        { word: 'Deneriz.', eyebrow: 'Canlı depolar', title: 'Açık kaynak', body: 'en son üzerinde çalıştığımız depo. Her denememiz açık.', cta: 'Depoları gör', href: '#open-source' },
-        { word: 'Öğreniriz.', eyebrow: 'Kazansak da kaybetsek de', title: 'Her hackathon bir ders', body: 'öğrendiğimizi açık kaynak olarak paylaşıyoruz.', cta: 'Hikayemizi oku', href: '#manifesto' },
+        { word: 'Üretiyoruz.', eyebrow: 'Son hackathon', title: 'Hackathon projeleri', body: 'son hackathon projemiz. Ham veri girer, çalışan ürün çıkar.', cta: 'Projeyi gör', href: '#hackathons' },
+        { word: 'Deniyoruz.', eyebrow: 'Canlı depolar', title: 'Açık kaynak', body: 'en son üzerinde çalıştığımız depo. Her denememiz açık.', cta: 'Depoları gör', href: '#open-source' },
+        { word: 'Öğreniyoruz.', eyebrow: 'Kazansak da kaybetsek de', title: 'Her hackathon bir ders', body: 'öğrendiğimizi açık kaynak olarak paylaşıyoruz.', cta: 'Hikayemizi oku', href: '#manifesto' },
       ],
-      learn: { lines: ['Kazansak da', 'kaybetsek de', 'öğreniriz.'], texture: 'dene öğren paylaş tekrarla ' },
-      eyeLabel: 'Gözün içinden bak: Üretiriz, Deneriz, Öğreniriz',
+      learn: { lines: ['Kazansak da', 'kaybetsek de', 'öğreniyoruz.'], texture: 'dene öğren paylaş tekrarla ' },
+      eyeLabel: 'Gözün içinden bak: Üretiyoruz, Deniyoruz, Öğreniyoruz',
       closeEye: 'Gözü kapat',
       hint: { mouse: 'Göze tıkla', touch: 'Göze dokun', openMouse: 'Gezdirerek bak, sıradaki için tıkla', openTouch: 'Sürükleyerek bak, sıradaki için dokun' },
       body: missionTr,
@@ -137,7 +137,7 @@ export const dict = {
       ],
     },
     footer: {
-      motto: 'Üretiriz, Deneriz, Öğreniriz. We Own Vision.',
+      motto: 'Üretiyoruz, Deniyoruz, Öğreniyoruz. We Own Vision.',
       about: missionTr,
       commsTitle: 'İletişim',
       rights: 'WOV. Kaynak kodu GitHub\'da.',

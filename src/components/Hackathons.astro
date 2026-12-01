@@ -61,7 +61,7 @@ const recent = hackathons.slice(0, 3).map((h) => ({ ...localize(h, locale), lang
                 <span lang={h.lang} class="text-primary uppercase font-bold tracking-widest">{String(i + 1).padStart(3, '0')} // {h.hackathon}</span>
                 <span class="flex flex-wrap items-center gap-space-sm">
                   {i === 0 && <span class="px-space-sm py-space-xs rounded-full bg-surface-container-high text-tertiary">{ui.latest}</span>}
-                  {h.placement && <span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center gap-1"><span class="material-symbols-outlined !text-xs">emoji_events</span>{h.placement}</span>}
+                  {h.placement && <span class="px-space-sm py-space-xs rounded-full bg-primary-container/15 text-primary font-bold flex items-center gap-1"><span class="material-symbols-outlined !text-xs">emoji_events</span>{h.placement}</span>}
                 </span>
               </div>
               <div>
@@ -85,7 +85,7 @@ const recent = hackathons.slice(0, 3).map((h) => ({ ...localize(h, locale), lang
               <div>
                 <div lang={h.lang} class="font-mono text-label-sm text-primary uppercase tracking-widest">{h.hackathon} · {h.date}</div>
                 <h3 class="mt-1 text-headline-md md:text-headline-lg font-bold">{h.title}</h3>
-                {h.placement && <div class="mt-1 font-mono text-label-md text-on-secondary-container">{h.placement}</div>}
+                {h.placement && <div class="mt-1 font-mono text-label-md text-primary">{h.placement}</div>}
               </div>
               <button type="button" data-close class="shrink-0 w-11 h-11 md:w-9 md:h-9 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary flex items-center justify-center" aria-label={ui.close}>
                 <span class="material-symbols-outlined">close</span>

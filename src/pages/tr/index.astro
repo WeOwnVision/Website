@@ -1,5 +1,16 @@
 ---
-import HomePage from '../../components/HomePage.astro';
+// Turkish moved to the root; keep old /tr/ links (and their #hash) working.
 ---
 
-<HomePage locale="tr" />
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/" />
+    <title>WeOwnVision</title>
+    <script is:inline>location.replace('/' + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0;url=/" /></noscript>
+  </head>
+  <body><a href="/">WeOwnVision</a></body>
+</html>

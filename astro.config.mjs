@@ -10,12 +10,12 @@ export default defineConfig({
     "/about": "/#manifesto",
     "/projects": "/#hackathons",
     "/posts": "/",
-    "/tr/about": "/tr/#manifesto",
-    "/tr/projects": "/tr/#hackathons",
+    "/tr/about": "/#manifesto",
+    "/tr/projects": "/#hackathons",
   },
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'tr'],
+    defaultLocale: 'tr',
+    locales: ['tr', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },
