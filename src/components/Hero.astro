@@ -9,11 +9,18 @@ interface Props {
 const { locale } = Astro.props;
 const t = dict[locale].hero;
 
+// The hollow WOV logo fills the screen behind a solid "We Own Vision"; both have a live eye.
 // The lens shows the newest hackathon: raw data in the white of the eye, finished product in the iris.
 const latest = hackathons[0] && localize(hackathons[0], locale);
 const raw = latest
   ? JSON.stringify({ event: latest.hackathon, project: latest.title, track: latest.placement, stack: latest.tags, links: latest.links.map((l) => l.href) }).repeat(10)
   : '';
+// Radial lines of the big iris, in a circle of radius 100.
+const fibers = Array.from({ length: 48 }, (_, i) => {
+  const a = (i / 48) * Math.PI * 2;
+  const at = (d: number) => `${(Math.cos(a) * d).toFixed(1)} ${(Math.sin(a) * d).toFixed(1)}`;
+  return `M${at(54)}L${at(i % 2 ? 92 : 78)}`;
+}).join('');
 const panels = t.focus.map((f, i) => ({
   ...f,
   title: i === 0 && latest ? latest.title : f.title,
@@ -21,37 +28,43 @@ const panels = t.focus.map((f, i) => ({
 }));
 ---
 
-<section id="hero" class="hero relative overflow-hidden section-x flex flex-col items-center justify-center pt-space-md pb-space-xl md:pb-16">
-  <canvas data-field class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
-
-  <button type="button" data-stage class="stage relative block w-full max-w-[860px] rounded-xl cursor-pointer select-none" aria-label={t.eyeLabel}>
-    <!-- Vector redraw of wov_logo.jpg; same coordinates as the 640px original. -->
-    <svg data-logo viewBox="82 170 470 320" class="absolute inset-0 w-full h-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="wovSteel" x1="0" y1="176" x2="0" y2="412" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#f1f0f4" />
-          <stop offset="1" stop-color="#96949b" />
-        </linearGradient>
-        <clipPath id="wovAlmond"><path data-almond-clip d="M293 295C319.2 268.3 363.8 268.3 390 295C363.8 321.7 319.2 321.7 293 295Z" /></clipPath>
-      </defs>
-      <g fill="url(#wovSteel)">
-        <path d="M106.5 176H145.5L162 296L178.5 176H204L221.7 296L237.5 176H276L244 411.5H206L191.5 310L178 411.5H140Z" />
-        <rect x="259" y="393" width="19" height="18.5" />
-        <rect x="285" y="176" width="113" height="235.5" rx="23" />
-        <rect x="405" y="393" width="19" height="18.5" />
-        <path d="M407.5 176H446L465.5 325L484 176H522.5L489.5 411.5H440Z" />
-      </g>
-      <text x="317" y="484" text-anchor="middle" textLength="460" lengthAdjust="spacingAndGlyphs" letter-spacing="5" font-size="42" font-weight="600" fill="#e3e2e6" class="font-display">WE OWN VISION</text>
-      <rect x="326" y="215" width="31" height="158" fill="#121316" />
-      <path data-almond d="M293 295C319.2 268.3 363.8 268.3 390 295C363.8 321.7 319.2 321.7 293 295Z" fill="#121316" />
-      <g clip-path="url(#wovAlmond)">
-        <g data-iris>
-          <path data-iris-shape d="M-26.5 0C-12.2 -14.7 12.2 -14.7 26.5 0C12.2 14.7 -12.2 14.7 -26.5 0Z" fill="#f0be80" />
-          <circle data-pupil r="4.5" fill="#121316" />
+<section id="hero" class="hero relative overflow-hidden section-x flex flex-col items-center justify-center pt-space-md pb-space-lg">
+  <!-- Hollow logo, drawn by the script to fit the hero. The stacked copies shift with the gaze and give it depth. -->
+  <svg data-frames class="absolute inset-0 w-full h-full pointer-events-none" fill="none" stroke-linejoin="miter" aria-hidden="true">
+    <defs>
+      <path id="wovFrame" data-frame />
+      <radialGradient id="wovSpot" data-spot gradientUnits="userSpaceOnUse" cx="0" cy="0" r="420">
+        <stop offset="0" stop-color="#f0be80" />
+        <stop offset="0.35" stop-color="#f0be80" stop-opacity="0.75" />
+        <stop offset="1" stop-color="#f0be80" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="wovBigAlmond"><path data-big-clip /></clipPath>
+    </defs>
+    <g data-letters>
+      {[0.1, 0.15, 0.21, 0.28, 0.38].map((o) => <use href="#wovFrame" data-echo stroke="#c3955b" stroke-width="1" stroke-opacity={o} />)}
+      <use href="#wovFrame" stroke="#e3e2e6" stroke-opacity="0.5" stroke-width="1.5" />
+      <path data-slot stroke="#e3e2e6" stroke-opacity="0.5" stroke-width="1.5" />
+      <use href="#wovFrame" stroke="url(#wovSpot)" stroke-width="2.5" />
+      <path data-slot stroke="url(#wovSpot)" stroke-width="2.5" />
+    </g>
+  </svg>
+  <div class="veil absolute pointer-events-none" aria-hidden="true"></div>
+  <svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" aria-hidden="true">
+    <g data-big-eye>
+      <path data-big-almond fill="#0d0e11" stroke="#f0be80" stroke-width="2.5" />
+      <g clip-path="url(#wovBigAlmond)">
+        <g data-big-iris stroke="#f0be80">
+          <circle r="100" fill="#121316" stroke-width="3" />
+          <path d={fibers} stroke-opacity="0.55" stroke-width="1.6" />
+          <circle r="46" stroke-opacity="0.7" stroke-width="2" />
+          <circle data-big-pupil r="24" fill="#f0be80" stroke="none" />
         </g>
       </g>
-    </svg>
+    </g>
+  </svg>
 
+  <div data-scene class="scene relative w-full">
+  <button type="button" data-stage class="stage absolute inset-y-0 left-1/2 -translate-x-1/2 block w-full max-w-[980px] rounded-xl cursor-pointer select-none" aria-label={t.eyeLabel}>
     <span data-lens class="lens absolute inset-0 block invisible" aria-hidden="true">
       <span class="absolute inset-0 block bg-surface-container-lowest">
         <span data-view="0" class="raw">{raw}</span>
@@ -70,17 +83,29 @@ const panels = t.focus.map((f, i) => ({
     <svg data-outline class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"><path fill="none" stroke="#f0be80" stroke-width="2" stroke-linejoin="round" opacity="0" /></svg>
   </button>
 
-  <p data-text class="relative mt-space-sm h-6 font-mono text-label-md text-primary text-center" aria-hidden="true">
+    <!-- Sits right under the big eye; the script centres the pair as one group. The O of OWN is the logo's O with its own small eye. -->
+    <h1 data-display class="display text-on-surface" aria-label="We Own Vision">
+      <span aria-hidden="true" class="line line-a"><span>WE</span> <span class="own"><svg data-small viewBox="0 0 150 200" class="glyph">
+        <defs><clipPath id="wovSmallAlmond"><path data-small-clip d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" /></clipPath></defs>
+        <rect width="150" height="200" rx="36" fill="currentColor" />
+        <rect x="56" y="36" width="38" height="128" fill="#121316" />
+        <path data-small-almond d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" fill="#121316" />
+        <g clip-path="url(#wovSmallAlmond)"><g data-small-iris><circle r="20" fill="#f0be80" /><circle r="7" fill="#121316" /></g></g>
+      </svg>WN</span></span> <span aria-hidden="true" class="line line-b">VISION</span>
+    </h1>
+  </div>
+
+  <p data-text class="relative mt-space-sm mb-space-xs px-space-sm rounded bg-background leading-6 font-mono text-label-md text-primary text-center" aria-hidden="true">
     <span data-hint="idle"><span class="for-mouse">{t.hint.mouse}</span><span class="for-touch">{t.hint.touch}</span></span>
     <span data-hint="open" hidden><span class="for-mouse">{t.hint.openMouse}</span><span class="for-touch">{t.hint.openTouch}</span></span>
   </p>
 
   <div data-text class="relative w-full max-w-5xl flex flex-col items-center text-center">
-    <h1 class="hero-title mt-space-sm flex flex-wrap justify-center text-on-surface font-bold">
+    <p class="hero-title mt-space-xs flex flex-wrap justify-center text-on-surface font-display font-semibold">
       {panels.map((p, i) => (
         <button type="button" data-focus={i} aria-pressed="false" aria-controls={`hero-panel-${i}`} class="word">{p.word}</button>
       ))}
-    </h1>
+    </p>
 
     <!-- All panels share one grid cell, so switching never moves the page. -->
     <div class="grid w-full max-w-2xl mt-space-md" aria-live="polite">
@@ -108,9 +133,10 @@ const panels = t.focus.map((f, i) => ({
 
 <style>
   .hero { min-height: calc(100svh - var(--header-h)); }
-  .stage { aspect-ratio: 3 / 2; max-height: 46svh; min-height: 190px; touch-action: pan-y; container-type: inline-size; -webkit-touch-callout: none; }
+  .scene { flex: 1 1 auto; min-height: 270px; }
+  .stage { touch-action: pan-y; container-type: inline-size; -webkit-touch-callout: none; }
   .stage:focus-visible { outline: 2px solid #f0be80; outline-offset: 4px; }
-  @media (min-width: 640px) { .stage { aspect-ratio: 2 / 1; } }
+
 
   .view { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35em; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: max(10px, calc(var(--r, 80px) * 0.125)); line-height: 1.35; transform: translate(var(--ix, 0), var(--iy, 0)); }
   .view > span { max-width: calc(var(--r, 80px) * 1.75); }
@@ -123,8 +149,20 @@ const panels = t.focus.map((f, i) => ({
   .fine[data-view='2'] { gap: 0; font-family: 'Space Grotesk', sans-serif; font-size: calc(var(--r, 80px) * 0.21); line-height: 1.2; }
   .ring-mark { border: 2px solid #f0be80; will-change: transform; }
 
-  .hero-title { column-gap: 0.28em; font-size: clamp(30px, 9.2vw, 40px); line-height: 1.15; letter-spacing: -0.02em; }
-  @media (min-width: 768px) { .hero-title { font-size: clamp(44px, 5vw, 60px); } }
+  /* Darkens the frames behind the copy only, so the letters stay visible at the sides. */
+  .veil { left: 50%; bottom: 0; width: 100%; height: 46%; transform: translateX(-50%); background: linear-gradient(to top, #121316 80%, transparent); }
+  /* --head-y comes from the script. Phones break into two lines. */
+  .display { position: absolute; left: 50%; top: var(--head-y, 55%); width: 100vw; transform: translateX(-50%); pointer-events: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(46px, 17.5vw, 120px); line-height: 1; letter-spacing: -0.02em; display: flex; flex-direction: column; align-items: center; }
+  @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+    .scene { min-height: 190px; }
+    .veil { width: min(1000px, 100%); height: var(--veil, 46%); background: linear-gradient(to right, transparent, #121316 22%, #121316 78%, transparent); opacity: 0.94; -webkit-mask-image: linear-gradient(transparent, #000 48px); mask-image: linear-gradient(transparent, #000 48px); }
+    .display { flex-direction: row; justify-content: center; column-gap: 0.26em; font-size: min(8vw, 13.5svh, 128px); }
+  }
+  .line { white-space: nowrap; }
+  .own { white-space: nowrap; }
+  .glyph { display: inline-block; height: 0.71em; width: auto; vertical-align: baseline; margin-right: 0.045em; overflow: visible; }
+  .hero-title { column-gap: 0.4em; font-size: clamp(17px, 5.2vw, 24px); line-height: 1.15; letter-spacing: -0.01em; }
+  @media (min-width: 768px) { .hero-title { font-size: 28px; } }
   .word { font: inherit; letter-spacing: inherit; white-space: nowrap; min-height: 44px; border-radius: 4px; transition: color 0.2s; }
   .word:last-child, .word[aria-pressed='true'] { color: #f0be80; }
   .word:focus-visible { outline: 2px solid #f0be80; outline-offset: 2px; }
@@ -153,18 +191,25 @@ const panels = t.focus.map((f, i) => ({
   const $$ = <T extends Element>(sel: string) => [...hero.querySelectorAll(sel)] as T[];
 
   const stage = $<HTMLButtonElement>('[data-stage]');
-  const logo = $<SVGSVGElement>('[data-logo]');
-  const almond = $<SVGPathElement>('[data-almond]');
-  const almondClip = $<SVGPathElement>('[data-almond-clip]');
-  const iris = $<SVGGElement>('[data-iris]');
-  const irisShape = $<SVGPathElement>('[data-iris-shape]');
-  const pupil = $<SVGCircleElement>('[data-pupil]');
+  const frame = $<SVGPathElement>('[data-frame]');
+  const echoes = $$<SVGUseElement>('[data-echo]');
+  const letters = $<SVGGElement>('[data-letters]');
+  const slots = $$<SVGPathElement>('[data-slot]');
+  const display = $<HTMLElement>('[data-display]');
+  const spot = $<SVGRadialGradientElement>('[data-spot]');
+  const bigEye = $<SVGGElement>('[data-big-eye]');
+  const bigAlmond = $<SVGPathElement>('[data-big-almond]');
+  const bigClip = $<SVGPathElement>('[data-big-clip]');
+  const bigIris = $<SVGGElement>('[data-big-iris]');
+  const bigPupil = $<SVGCircleElement>('[data-big-pupil]');
+  const small = $<SVGSVGElement>('[data-small]');
+  const smallAlmond = $<SVGPathElement>('[data-small-almond]');
+  const smallClip = $<SVGPathElement>('[data-small-clip]');
+  const smallIris = $<SVGGElement>('[data-small-iris]');
   const lens = $<HTMLElement>('[data-lens]');
   const fine = $<HTMLElement>('[data-fine]');
   const ring = $<HTMLElement>('[data-ring]');
   const outline = $<SVGPathElement>('[data-outline] path');
-  const canvas = $<HTMLCanvasElement>('[data-field]');
-  const ctx = canvas.getContext('2d');
   const words = $$<HTMLButtonElement>('[data-focus]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -179,22 +224,62 @@ const panels = t.focus.map((f, i) => ({
   };
 
   // --- Layout (all in stage/hero pixels, measured on resize only) ---
-  const VIEW = { x: 82, y: 170, w: 470, h: 320 };
-  const EYE = { x: 341.5, y: 295, a: 48.5, b: 20 };
-  let W = 1, H = 1, scale = 1, ex = 0, ey = 0, openA = 1, openB = 1, irisR = 1;
-  let stageX = 0, stageY = 0, heroW = 1, heroH = 1;
-  let dashes: { x: number; y: number; k: number }[] = [];
+  let W = 1, H = 1, eyeA = 1, eyeB = 1, ex = 0, ey = 0, openA = 1, openB = 1, irisR = 1;
+  let stageX = 0, stageY = 0, heroW = 1;
+  let slot = { l: 0, r: 0, t: 0, b: 0 };
+  let tiny = { x: 0, y: 0 }; // centre of the small eye, hero px
 
   const measure = () => {
     const hr = hero.getBoundingClientRect();
     const sr = stage.getBoundingClientRect();
     if (!sr.width || !sr.height) return;
-    heroW = hr.width; heroH = hr.height;
+    heroW = hr.width;
     W = sr.width; H = sr.height;
     stageX = sr.left - hr.left; stageY = sr.top - hr.top;
-    scale = Math.min(W / VIEW.w, H / VIEW.h);
-    ex = (W - VIEW.w * scale) / 2 + (EYE.x - VIEW.x) * scale;
-    ey = (H - VIEW.h * scale) / 2 + (EYE.y - VIEW.y) * scale;
+    // Fit the logo to the full width. Height is stretched or squeezed by moving points, so corners, strokes and the eye keep their shape.
+    // Phones and portrait tablets: the box ends with the scene. Wide screens: it fills the hero.
+    const wide = matchMedia('(min-width: 768px) and (min-aspect-ratio: 1/1)').matches;
+    const pad = heroW < 768 ? 14 : 28;
+    const left = pad;
+    const top = wide ? 24 : 14;
+    const sx = (heroW - pad * 2) / 416;
+    eyeA = 48.5 * sx;
+    // On short screens the whole box shrinks around the group.
+    const sceneEnd = stageY + H;
+    // Eye + headline are one group: centred on screen, and the logo is centred around the group.
+    eyeB = Math.min(eyeA * 0.44, 90, H * 0.17);
+    const headH = display.offsetHeight;
+    const gap = Math.max(headH * (wide ? 0.1 : 0.08), 8);
+    const group = eyeB * 2 + gap + headH;
+    const centre = wide ? Math.min(hr.height / 2, sceneEnd - group / 2) : (top + sceneEnd) / 2;
+    const height = 2 * (centre - top);
+    const sy = height / 235.5;
+    // W is slightly narrower and V slightly wider than in the logo, so the O lands exactly in the middle.
+    const X = (v: number) => (left + (v < 285 ? (v - 106.5) * 0.8487 : v - 133.5) * sx).toFixed(1);
+    const Y = (v: number) => (top + (v - 176) * sy).toFixed(1);
+    const poly = (pts: number[][]) => `M${pts.map(([x, y]) => `${X(x)} ${Y(y)}`).join('L')}Z`;
+    const dotTop = (top + height - 18.5 * sx).toFixed(1);
+    const dot = (x: number) => `M${X(x)} ${dotTop}H${X(x + 18.5)}V${Y(411.5)}H${X(x)}Z`;
+    const q = 23 * sx;
+    const [ol, or, ot, ob] = [+X(285), +X(398), top, top + height];
+    frame.setAttribute('d', [
+      poly([[106.5, 176], [145.5, 176], [162, 296], [178.5, 176], [204, 176], [221.7, 296], [237.5, 176], [276, 176], [244, 411.5], [206, 411.5], [191.5, 310], [178, 411.5], [140, 411.5]]),
+      dot(259),
+      `M${ol + q} ${ot}H${or - q}Q${or} ${ot} ${or} ${ot + q}V${ob - q}Q${or} ${ob} ${or - q} ${ob}H${ol + q}Q${ol} ${ob} ${ol} ${ob - q}V${ot + q}Q${ol} ${ot} ${ol + q} ${ot}Z`,
+      dot(405),
+      poly([[406, 176], [442.5, 176], [477.8, 325], [513, 176], [549.5, 176], [501, 411.5], [454.5, 411.5]]),
+    ].join(''));
+
+    ex = (ol + or) / 2 - stageX;
+    ey = centre - group / 2 + eyeB - stageY;
+    const sceneEl = $<HTMLElement>('[data-scene]');
+    // The veil starts right below the scene, so the eye and its slot stay crisp.
+    hero.style.setProperty('--veil', `${Math.round(hr.height - sceneEnd + 12)}px`);
+    sceneEl.style.setProperty('--head-y', `${ey + eyeB + gap}px`);
+    const inset = 39 * Math.min(sy, sx * 1.3);
+    slot = { l: +X(326), r: +X(357), t: ot + inset, b: ob - inset };
+    const tr = small.getBoundingClientRect();
+    tiny = { x: tr.left + tr.width / 2 - hr.left, y: tr.top + tr.height / 2 - hr.top };
     openB = H / 2 - 4;
     openA = Math.min(W / 2 - 4, openB * 2.4);
     openB = Math.min(openB, openA * 0.66);
@@ -202,28 +287,6 @@ const panels = t.focus.map((f, i) => ({
     lens.style.setProperty('--r', `${irisR}px`);
     ring.style.width = ring.style.height = `${irisR * 2}px`;
 
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(heroW * dpr);
-    canvas.height = Math.round(heroH * dpr);
-    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Field of dashes that all look at the pointer; kept off the logo and the copy.
-    const step = heroW < 768 ? 34 : 46;
-    const boxes = [
-      { l: stageX + (W - VIEW.w * scale) / 2, t: stageY, r: stageX + (W + VIEW.w * scale) / 2, b: stageY + H },
-      ...$$<HTMLElement>('[data-text]').map((el) => {
-        const r = el.getBoundingClientRect();
-        return { l: r.left - hr.left, t: r.top - hr.top, r: r.right - hr.left, b: r.bottom - hr.top };
-      }),
-    ];
-    dashes = [];
-    for (let y = step / 2; y < heroH; y += step) {
-      for (let x = (heroW % step) / 2 + step / 2; x < heroW; x += step) {
-        const gap = Math.min(...boxes.map((b) => Math.hypot(Math.max(b.l - x, 0, x - b.r), Math.max(b.t - y, 0, y - b.b))));
-        const k = clamp((gap - 6) / 60, 0, 1);
-        if (k > 0) dashes.push({ x, y, k });
-      }
-    }
   };
 
   // --- State ---
@@ -235,7 +298,6 @@ const panels = t.focus.map((f, i) => ({
   let wander = { x: 0, y: 0 }; // -1..1
   let nextWander = 0;
   let nextBlink = 3500;
-  let ripple = -1;
   let gx = 0, gy = 0; // smoothed gaze, hero px
   let last = 0;
   let timer = 0;
@@ -252,7 +314,6 @@ const panels = t.focus.map((f, i) => ({
     words.forEach((w, i) => w.setAttribute('aria-pressed', String(i === m)));
     $$<HTMLElement>('[data-panel]').forEach((p) => p.classList.toggle('off', p.dataset.panel !== String(m)));
     $$<HTMLElement>('[data-hint]').forEach((h) => (h.hidden = (h.dataset.hint === 'open') !== m >= 0));
-    ripple = 0;
     clearTimeout(timer);
     if (wasOpen && m >= 0 && !reduced.matches) {
       // Blink, and swap what the eye sees while it is shut.
@@ -291,7 +352,7 @@ const panels = t.focus.map((f, i) => ({
     last = now;
     const ease = (rate: number) => 1 - Math.exp(-dt * rate);
     // Reduced motion: the eye still answers the pointer, but nothing moves on its own.
-    if (still) { open = mode >= 0 ? 1 : 0; lid = lidTarget = 1; ripple = -1; wander = { x: 0, y: 0 }; }
+    if (still) { open = mode >= 0 ? 1 : 0; lid = lidTarget = 1; wander = { x: 0, y: 0 }; }
     const box = hero.getBoundingClientRect();
 
     if (!still && now > nextWander) {
@@ -317,25 +378,61 @@ const panels = t.focus.map((f, i) => ({
     gx += (tx - gx) * ease(pointer ? 0.014 : 0.006);
     gy += (ty - gy) * ease(pointer ? 0.014 : 0.006);
 
-    // The eye inside the logo: follows the gaze and opens wider as the pointer gets close.
-    const dx = gx - (stageX + ex);
-    const dy = gy - (stageY + ey);
-    const dist = Math.hypot(dx, dy) || 1;
-    const near = pointer ? clamp(1 - dist / (W * 0.6), 0, 1) : 0;
-    const reach = Math.min(dist / (W * 0.35), 1);
-    const b = Math.max((EYE.b + 12 * near) * lid, 0.6);
-    const d = eye(EYE.x, EYE.y, EYE.a, b);
-    almond.setAttribute('d', d);
-    almondClip.setAttribute('d', d);
-    iris.setAttribute('transform', `translate(${EYE.x + (dx / dist) * reach * 17} ${EYE.y + (dy / dist) * reach * 6})`);
-    irisShape.setAttribute('d', eye(0, 0, 26.5 - 5 * near, 11 + 8 * near));
-    pupil.setAttribute('r', String(4.5 + 3 * near));
-    logo.style.opacity = String(1 - open * 0.93);
+    // Both eyes follow the gaze and open wider as the pointer gets close.
+    const look = (x: number, y: number, range: number) => {
+      const dx = gx - x;
+      const dy = gy - y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const reach = Math.min(dist / range, 1);
+      return { x: (dx / dist) * reach, y: (dy / dist) * reach, near: pointer ? clamp(1 - dist / (range * 1.6), 0, 1) : 0 };
+    };
+    const hx = stageX + ex;
+    const hy = stageY + ey;
+    const big = look(hx, hy, heroW * 0.35);
+    const bb = Math.max(eyeB * (0.82 + 0.18 * big.near) * lid, 1);
+    const d = eye(hx, hy, eyeA, bb);
+    bigAlmond.setAttribute('d', d);
+    bigClip.setAttribute('d', d);
+    const ir = eyeB * 0.8;
+    bigIris.setAttribute('transform', `translate(${(hx + big.x * (eyeA - ir) * 0.6).toFixed(2)} ${(hy + big.y * eyeB * 0.22).toFixed(2)}) scale(${(ir / 100).toFixed(4)})`);
+    bigPupil.setAttribute('r', (24 + 10 * big.near).toFixed(1));
+
+    // Slot of the O, stopping where it meets the lids.
+    const half = (slot.r - slot.l) / 2;
+    let lo = 0, hi = 0.5;
+    for (let i = 0; i < 12; i++) {
+      const m = (lo + hi) / 2;
+      const px = eyeA * ((1 - m) ** 3 + 1.38 * m * (1 - m) ** 2 - 1.38 * m * m * (1 - m) - m ** 3);
+      if (px > half) lo = m; else hi = m;
+    }
+    const edge = 4 * bb * lo * (1 - lo);
+    const arm = (from: number, to: number) => `M${slot.l} ${from.toFixed(1)}V${to.toFixed(1)}H${slot.r}V${from.toFixed(1)}`;
+    const sd = (hy - edge > slot.t ? arm(hy - edge, slot.t) : '') + (hy + edge < slot.b ? arm(hy + edge, slot.b) : '');
+    slots.forEach((p) => p.setAttribute('d', sd));
+
+    // Depth: copies slide away from the gaze.
+    const shift = { x: clamp((gx - hx) / heroW, -0.6, 0.6), y: clamp((gy - hy) / 900, -0.25, 0.25) };
+    const depth = heroW < 1024 ? 8 : 17;
+    echoes.forEach((e, i) => {
+      const k = (echoes.length - i) * depth;
+      e.setAttribute('transform', `translate(${(-shift.x * k).toFixed(2)} ${(-shift.y * k).toFixed(2)})`);
+    });
+    spot.setAttribute('cx', gx.toFixed(1));
+    spot.setAttribute('cy', gy.toFixed(1));
+    display.style.opacity = (1 - clamp(open * 1.6, 0, 1)).toFixed(3);
+    letters.setAttribute('opacity', (1 - open * 0.6).toFixed(3));
+    bigEye.setAttribute('opacity', (1 - clamp(open * 2, 0, 1)).toFixed(3));
+
+    const s = look(tiny.x, tiny.y, 260);
+    const sd2 = eye(75, 100, 62, Math.max((26 + 10 * s.near) * lid, 1));
+    smallAlmond.setAttribute('d', sd2);
+    smallClip.setAttribute('d', sd2);
+    smallIris.setAttribute('transform', `translate(${(75 + s.x * 26).toFixed(2)} ${(100 + s.y * 9).toFixed(2)}) scale(${(1 + 0.25 * s.near).toFixed(3)})`);
 
     // The opened eye: raw data in the white, finished work in the iris.
     if (open > 0.005) {
-      const a = mix(EYE.a * scale, openA, open);
-      const h = Math.max(mix(EYE.b * scale, openB, open) * lid, 1);
+      const a = mix(eyeA, openA, open);
+      const h = Math.max(mix(eyeB, openB, open) * lid, 1);
       const x = cx - stageX;
       const y = cy - stageY;
       const path = eye(x, y, a, h);
@@ -361,30 +458,6 @@ const panels = t.focus.map((f, i) => ({
       outline.setAttribute('opacity', '0');
     }
 
-    if (ctx) {
-      ctx.clearRect(0, 0, heroW, heroH);
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 1.5;
-      if (ripple >= 0) {
-        ripple += dt * 0.9;
-        if (ripple > Math.hypot(heroW, heroH)) ripple = -1;
-      }
-      for (const p of dashes) {
-        const vx = gx - p.x;
-        const vy = gy - p.y;
-        const l = Math.hypot(vx, vy) || 1;
-        const close = clamp(1 - l / 420, 0, 1);
-        const wave = ripple >= 0 ? clamp(1 - Math.abs(Math.hypot(p.x - cx, p.y - cy) - ripple) / 90, 0, 1) : 0;
-        const len = 3.5 + close * 5 + wave * 4;
-        ctx.globalAlpha = p.k * clamp(0.32 + close * 0.6 + wave * 0.6, 0, 0.9);
-        ctx.strokeStyle = close + wave > 0.12 ? '#f0be80' : '#9c8e81';
-        ctx.beginPath();
-        ctx.moveTo(p.x - (vx / l) * len, p.y - (vy / l) * len);
-        ctx.lineTo(p.x + (vx / l) * len, p.y + (vy / l) * len);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
   }
 
   // --- Loop: only while the hero is on screen and the tab is visible ---
