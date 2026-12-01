@@ -47,6 +47,9 @@ const panels = t.focus.map((f, i) => ({
       <use href="#wovFrame" stroke="url(#wovSpot)" stroke-width="2.5" />
       <path data-slot stroke="url(#wovSpot)" stroke-width="2.5" />
     </g>
+  </svg>
+  <div class="veil absolute pointer-events-none" aria-hidden="true"></div>
+  <svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" aria-hidden="true">
     <g data-big-eye>
       <path data-big-almond fill="#0d0e11" stroke="#f0be80" stroke-width="2.5" />
       <g clip-path="url(#wovBigAlmond)">
@@ -59,9 +62,9 @@ const panels = t.focus.map((f, i) => ({
       </g>
     </g>
   </svg>
-  <div class="veil absolute pointer-events-none" aria-hidden="true"></div>
 
-  <button type="button" data-stage class="stage relative block w-full max-w-[980px] rounded-xl cursor-pointer select-none" aria-label={t.eyeLabel}>
+  <div data-scene class="scene relative w-full">
+  <button type="button" data-stage class="stage absolute inset-y-0 left-1/2 -translate-x-1/2 block w-full max-w-[980px] rounded-xl cursor-pointer select-none" aria-label={t.eyeLabel}>
     <span data-lens class="lens absolute inset-0 block invisible" aria-hidden="true">
       <span class="absolute inset-0 block bg-surface-container-lowest">
         <span data-view="0" class="raw">{raw}</span>
@@ -80,22 +83,24 @@ const panels = t.focus.map((f, i) => ({
     <svg data-outline class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"><path fill="none" stroke="#f0be80" stroke-width="2" stroke-linejoin="round" opacity="0" /></svg>
   </button>
 
+    <!-- The big eye sits between the two halves: WE OWN (eye) VISION. The O of OWN is the logo's O with its own small eye. -->
+    <h1 data-display class="display text-on-surface" aria-label="We Own Vision">
+      <span aria-hidden="true" class="line line-a"><span>WE</span> <span class="own"><svg data-small viewBox="0 0 150 200" class="glyph">
+        <defs><clipPath id="wovSmallAlmond"><path data-small-clip d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" /></clipPath></defs>
+        <rect width="150" height="200" rx="36" fill="currentColor" />
+        <rect x="56" y="36" width="38" height="128" fill="#121316" />
+        <path data-small-almond d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" fill="#121316" />
+        <g clip-path="url(#wovSmallAlmond)"><g data-small-iris><circle r="20" fill="#f0be80" /><circle r="7" fill="#121316" /></g></g>
+      </svg>WN</span></span> <span aria-hidden="true" class="line line-b">VISION</span>
+    </h1>
+  </div>
+
   <p data-text class="relative mt-space-sm mb-space-xs px-space-sm rounded bg-background leading-6 font-mono text-label-md text-primary text-center" aria-hidden="true">
     <span data-hint="idle"><span class="for-mouse">{t.hint.mouse}</span><span class="for-touch">{t.hint.touch}</span></span>
     <span data-hint="open" hidden><span class="for-mouse">{t.hint.openMouse}</span><span class="for-touch">{t.hint.openTouch}</span></span>
   </p>
 
   <div data-text class="relative w-full max-w-5xl flex flex-col items-center text-center">
-    <!-- The O of OWN is the logo's O with its own small eye. -->
-    <h1 class="display text-on-surface" aria-label="We Own Vision">
-      <span aria-hidden="true" class="line"><span>WE</span> <span class="own"><svg data-small viewBox="0 0 150 200" class="glyph">
-        <defs><clipPath id="wovSmallAlmond"><path data-small-clip d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" /></clipPath></defs>
-        <rect width="150" height="200" rx="36" fill="currentColor" />
-        <rect x="56" y="36" width="38" height="128" fill="#121316" />
-        <path data-small-almond d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" fill="#121316" />
-        <g clip-path="url(#wovSmallAlmond)"><g data-small-iris><circle r="20" fill="#f0be80" /><circle r="7" fill="#121316" /></g></g>
-      </svg>WN</span></span> <span aria-hidden="true" class="line">VISION</span>
-    </h1>
     <p class="hero-title mt-space-xs flex flex-wrap justify-center text-on-surface font-display font-semibold">
       {panels.map((p, i) => (
         <button type="button" data-focus={i} aria-pressed="false" aria-controls={`hero-panel-${i}`} class="word">{p.word}</button>
@@ -128,7 +133,8 @@ const panels = t.focus.map((f, i) => ({
 
 <style>
   .hero { min-height: calc(100svh - var(--header-h)); }
-  .stage { flex: 1 1 auto; min-height: clamp(150px, 27svh, 420px); touch-action: pan-y; container-type: inline-size; -webkit-touch-callout: none; }
+  .scene { flex: 1 1 auto; min-height: 270px; }
+  .stage { touch-action: pan-y; container-type: inline-size; -webkit-touch-callout: none; }
   .stage:focus-visible { outline: 2px solid #f0be80; outline-offset: 4px; }
 
 
@@ -144,13 +150,19 @@ const panels = t.focus.map((f, i) => ({
   .ring-mark { border: 2px solid #f0be80; will-change: transform; }
 
   /* Darkens the frames behind the copy only, so the letters stay visible at the sides. */
-  .veil { left: 50%; bottom: 0; width: 100%; height: 58%; transform: translateX(-50%); background: linear-gradient(to top, #121316 62%, transparent); }
-  @media (min-width: 1024px) { .veil { width: min(1100px, 100%); height: 66%; background: radial-gradient(closest-side, #121316 45%, transparent); } }
-  .display { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(52px, 18.5vw, 84px); line-height: 0.98; letter-spacing: -0.02em; display: flex; flex-direction: column; align-items: center; }
+  .veil { left: 50%; bottom: 0; width: 100%; height: 46%; transform: translateX(-50%); background: linear-gradient(to top, #121316 80%, transparent); }
+  /* Positioned on the eye (--eye-y, --gap come from the script). Phones stack: WE OWN / eye / VISION. */
+  .display { position: absolute; left: 50%; top: var(--eye-y, 50%); width: 100vw; transform: translate(-50%, -50%); pointer-events: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(48px, 17.5vw, 120px); line-height: 1; letter-spacing: -0.02em; display: grid; grid-template-rows: 1fr 1fr; row-gap: var(--gap, 110px); justify-items: center; }
+  @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+    .scene { min-height: 190px; }
+    .veil { width: min(1000px, 100%); height: var(--veil, 46%); background: linear-gradient(to right, transparent, #121316 22%, #121316 78%, transparent); opacity: 0.94; -webkit-mask-image: linear-gradient(transparent, #000 48px); mask-image: linear-gradient(transparent, #000 48px); }
+    .display { grid-template-rows: none; grid-template-columns: 1fr 1fr; column-gap: var(--gap, 31vw); row-gap: 0; font-size: min(7.2vw, 128px); }
+    .line-a { justify-self: end; }
+    .line-b { justify-self: start; }
+  }
   .line { white-space: nowrap; }
   .own { white-space: nowrap; }
   .glyph { display: inline-block; height: 0.71em; width: auto; vertical-align: baseline; margin-right: 0.045em; overflow: visible; }
-  @media (min-width: 768px) { .display { flex-direction: row; justify-content: center; column-gap: 0.26em; font-size: min(8.2vw, 15svh, 128px); } }
   .hero-title { column-gap: 0.4em; font-size: clamp(17px, 5.2vw, 24px); line-height: 1.15; letter-spacing: -0.01em; }
   @media (min-width: 768px) { .hero-title { font-size: 28px; } }
   .word { font: inherit; letter-spacing: inherit; white-space: nowrap; min-height: 44px; border-radius: 4px; transition: color 0.2s; }
@@ -185,6 +197,7 @@ const panels = t.focus.map((f, i) => ({
   const echoes = $$<SVGUseElement>('[data-echo]');
   const letters = $<SVGGElement>('[data-letters]');
   const slots = $$<SVGPathElement>('[data-slot]');
+  const display = $<HTMLElement>('[data-display]');
   const spot = $<SVGRadialGradientElement>('[data-spot]');
   const bigEye = $<SVGGElement>('[data-big-eye]');
   const bigAlmond = $<SVGPathElement>('[data-big-almond]');
@@ -226,18 +239,25 @@ const panels = t.focus.map((f, i) => ({
     W = sr.width; H = sr.height;
     stageX = sr.left - hr.left; stageY = sr.top - hr.top;
     // Fit the logo to the full width. Height is stretched or squeezed by moving points, so corners, strokes and the eye keep their shape.
+    // Phones and portrait tablets: the box ends with the scene. Wide screens: it fills the hero.
+    const wide = matchMedia('(min-width: 768px) and (min-aspect-ratio: 1/1)').matches;
     const pad = heroW < 768 ? 14 : 28;
     const left = pad;
-    const top = heroW < 768 ? 14 : 24;
+    const top = wide ? 24 : 14;
     const sx = (heroW - pad * 2) / 416;
-    const bottom = heroW < 1024 ? $('.display').getBoundingClientRect().bottom - hr.top + 6 : hr.height - 24;
-    const height = clamp(bottom - top, sx * 235.5 * 0.6, sx * 235.5 * 2.6);
+    eyeA = 48.5 * sx;
+    // Eye, O and screen share one centre; on short screens the whole box shrinks around it.
+    const sceneEnd = stageY + H;
+    const lidRoom = Math.min(eyeA * 0.44, 90);
+    const centre = wide ? Math.min(hr.height / 2, sceneEnd - lidRoom - 4) : (top + sceneEnd) / 2;
+    const height = 2 * (centre - top);
     const sy = height / 235.5;
-    const X = (v: number) => (left + (v - 106.5) * sx).toFixed(1);
+    // W is slightly narrower and V slightly wider than in the logo, so the O lands exactly in the middle.
+    const X = (v: number) => (left + (v < 285 ? (v - 106.5) * 0.8487 : v - 133.5) * sx).toFixed(1);
     const Y = (v: number) => (top + (v - 176) * sy).toFixed(1);
     const poly = (pts: number[][]) => `M${pts.map(([x, y]) => `${X(x)} ${Y(y)}`).join('L')}Z`;
     const dotTop = (top + height - 18.5 * sx).toFixed(1);
-    const dot = (x: number) => `M${X(x)} ${dotTop}H${X(x + 19)}V${Y(411.5)}H${X(x)}Z`;
+    const dot = (x: number) => `M${X(x)} ${dotTop}H${X(x + 18.5)}V${Y(411.5)}H${X(x)}Z`;
     const q = 23 * sx;
     const [ol, or, ot, ob] = [+X(285), +X(398), top, top + height];
     frame.setAttribute('d', [
@@ -245,15 +265,18 @@ const panels = t.focus.map((f, i) => ({
       dot(259),
       `M${ol + q} ${ot}H${or - q}Q${or} ${ot} ${or} ${ot + q}V${ob - q}Q${or} ${ob} ${or - q} ${ob}H${ol + q}Q${ol} ${ob} ${ol} ${ob - q}V${ot + q}Q${ol} ${ot} ${ol + q} ${ot}Z`,
       dot(405),
-      poly([[407.5, 176], [446, 176], [465.5, 325], [484, 176], [522.5, 176], [489.5, 411.5], [440, 411.5]]),
+      poly([[406, 176], [442.5, 176], [477.8, 325], [513, 176], [549.5, 176], [501, 411.5], [454.5, 411.5]]),
     ].join(''));
 
-    eyeA = 48.5 * sx;
     ex = (ol + or) / 2 - stageX;
-    // The eye sits in the free space above the copy.
-    ey = H / 2;
-    eyeB = Math.min(eyeA * 0.44, H * 0.4);
-    const inset = Math.min(39 * sx, 0.28 * H);
+    ey = centre - stageY;
+    eyeB = Math.min(eyeA * 0.44, 90, wide ? 90 : H * 0.17);
+    const sceneEl = $<HTMLElement>('[data-scene]');
+    // The veil starts right below the scene, so the eye and its slot stay crisp.
+    hero.style.setProperty('--veil', `${Math.round(hr.height - sceneEnd + 12)}px`);
+    sceneEl.style.setProperty('--eye-y', `${ey}px`);
+    sceneEl.style.setProperty('--gap', `${wide ? or - ol + 36 : Math.max(eyeB * 2 + 28, 70)}px`);
+    const inset = 39 * Math.min(sy, sx * 1.3);
     slot = { l: +X(326), r: +X(357), t: ot + inset, b: ob - inset };
     const tr = small.getBoundingClientRect();
     tiny = { x: tr.left + tr.width / 2 - hr.left, y: tr.top + tr.height / 2 - hr.top };
@@ -388,7 +411,7 @@ const panels = t.focus.map((f, i) => ({
     slots.forEach((p) => p.setAttribute('d', sd));
 
     // Depth: copies slide away from the gaze.
-    const shift = { x: clamp((gx - hx) / heroW, -0.6, 0.6), y: clamp((gy - hy) / 600, -0.6, 0.6) };
+    const shift = { x: clamp((gx - hx) / heroW, -0.6, 0.6), y: clamp((gy - hy) / 900, -0.25, 0.25) };
     const depth = heroW < 1024 ? 8 : 17;
     echoes.forEach((e, i) => {
       const k = (echoes.length - i) * depth;
@@ -396,6 +419,7 @@ const panels = t.focus.map((f, i) => ({
     });
     spot.setAttribute('cx', gx.toFixed(1));
     spot.setAttribute('cy', gy.toFixed(1));
+    display.style.opacity = (1 - clamp(open * 1.6, 0, 1)).toFixed(3);
     letters.setAttribute('opacity', (1 - open * 0.6).toFixed(3));
     bigEye.setAttribute('opacity', (1 - clamp(open * 2, 0, 1)).toFixed(3));
 
