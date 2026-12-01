@@ -1,5 +1,5 @@
 ---
-import { hackathons } from '../data/hackathons';
+import { eventLang, hackathons, localize } from '../data/hackathons';
 import { site, type Locale } from '../i18n/content';
 
 interface Props {
@@ -10,7 +10,7 @@ const { locale } = Astro.props;
 const ui = {
   en: {
     eyebrow: 'Battle records',
-    title: 'Recent Hackathons',
+    title: 'Recent Hackathons & Projects',
     latest: 'Latest entry',
     archive: 'Full archive on GitHub →',
     details: 'View details',
@@ -20,7 +20,7 @@ const ui = {
   },
   tr: {
     eyebrow: 'Savaş kayıtları',
-    title: 'Son Hackathonlar',
+    title: 'Son Hackathonlar ve Projeler',
     latest: 'Son kayıt',
     archive: 'Tüm arşiv GitHub\'da →',
     details: 'Detayları gör',
@@ -31,7 +31,7 @@ const ui = {
 }[locale];
 
 // Show only the most recent entries; the stacked edge behind the card signals the archive.
-const recent = hackathons.slice(0, 2);
+const recent = hackathons.slice(0, 3).map((h) => ({ ...localize(h, locale), lang: eventLang(h, locale) }));
 ---
 
 <section id="hackathons" class="section-x py-space-xl md:py-16 bg-surface-container-lowest">
@@ -58,7 +58,7 @@ const recent = hackathons.slice(0, 2);
           <article class="relative rounded-xl bg-surface-container border border-outline-variant/40 hover:border-primary-container/60 transition-colors">
             <button type="button" data-open={h.id} class="w-full text-left p-5 md:p-space-lg flex flex-col gap-space-md rounded-xl focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
               <div class="flex flex-col md:flex-row md:flex-wrap md:items-center justify-between gap-space-sm md:gap-space-xs font-mono text-label-sm">
-                <span lang="en" class="text-primary uppercase font-bold tracking-widest">{String(i + 1).padStart(3, '0')} // {h.hackathon}</span>
+                <span lang={h.lang} class="text-primary uppercase font-bold tracking-widest">{String(i + 1).padStart(3, '0')} // {h.hackathon}</span>
                 <span class="flex flex-wrap items-center gap-space-sm">
                   {i === 0 && <span class="px-space-sm py-space-xs rounded-full bg-surface-container-high text-tertiary">{ui.latest}</span>}
                   {h.placement && <span class="px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center gap-1"><span class="material-symbols-outlined !text-xs">emoji_events</span>{h.placement}</span>}
@@ -83,7 +83,7 @@ const recent = hackathons.slice(0, 2);
           <dialog id={`dlg-${h.id}`} data-video={h.youtubeId ?? ''} class="w-full max-w-none h-dvh max-h-none md:w-[min(56rem,calc(100vw-2rem))] md:h-fit md:max-h-[calc(100vh-2rem)] p-0 md:rounded-xl overscroll-contain bg-surface-container text-on-surface md:border border-outline-variant/50 backdrop:bg-black/70">
             <div class="sticky top-0 z-10 bg-surface-container flex items-start justify-between gap-space-md px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-space-md md:px-space-lg md:pt-space-lg border-b border-outline-variant/30">
               <div>
-                <div lang="en" class="font-mono text-label-sm text-primary uppercase tracking-widest">{h.hackathon} · {h.date}</div>
+                <div lang={h.lang} class="font-mono text-label-sm text-primary uppercase tracking-widest">{h.hackathon} · {h.date}</div>
                 <h3 class="mt-1 text-headline-md md:text-headline-lg font-bold">{h.title}</h3>
                 {h.placement && <div class="mt-1 font-mono text-label-md text-on-secondary-container">{h.placement}</div>}
               </div>

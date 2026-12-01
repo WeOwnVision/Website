@@ -1,5 +1,5 @@
 ---
-import { hackathons } from '../data/hackathons';
+import { eventLang, hackathons, localize } from '../data/hackathons';
 import { dict, type Locale } from '../i18n/content';
 
 interface Props {
@@ -11,7 +11,7 @@ const t = dict[locale].hero;
 
 // EXPERIMENT (design 2): the hollow WOV logo fills the screen behind a solid "We Own Vision"; both have a live eye.
 // The lens shows the newest hackathon: raw data in the white of the eye, finished product in the iris.
-const latest = hackathons[0];
+const latest = hackathons[0] && localize(hackathons[0], locale);
 const raw = latest
   ? JSON.stringify({ event: latest.hackathon, project: latest.title, track: latest.placement, stack: latest.tags, links: latest.links.map((l) => l.href) }).repeat(10)
   : '';
@@ -119,7 +119,7 @@ const panels = t.focus.map((f, i) => ({
       </div>
       {panels.map((p, i) => (
         <div data-panel={i} id={`hero-panel-${i}`} class="panel off">
-          <p lang={i === 0 ? 'en' : undefined} class="font-mono text-label-md tracking-wide uppercase text-outline">{p.eyebrow}</p>
+          <p lang={i === 0 && latest ? eventLang(latest, locale) : undefined} class="font-mono text-label-md tracking-wide uppercase text-outline">{p.eyebrow}</p>
           <p class="text-[16px] leading-[26px] md:text-body-lg text-on-surface-variant"><strong data-title={i} class="text-on-surface font-semibold">{p.title}</strong> <span data-sep>·</span> {p.body}</p>
           <div class="actions">
             <a href={p.href} class="btn btn-main">{p.cta}<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
