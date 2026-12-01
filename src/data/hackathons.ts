@@ -50,12 +50,12 @@ export const hackathons: HackathonEntry[] = [
       { label: 'Pitch video', href: 'https://www.youtube.com/watch?v=pBR2M1FqAE0', icon: 'play_circle' },
     ],
     tr: {
-      placement: 'Kategori: En İyi Uygulamalar ve Ajanlar',
-      tagline: 'Akışın senin olsun. Her haber kanıtıyla. NVIDIA Nemotron-3, Nebius Token Factory ve Tavily ile çalışan, algoritma dayatmayan, senin taleplerine göre şekillenen kişisel haber platformu.',
+      placement: 'Best Apps & Agents kategorisi',
+      tagline: 'Haber akışınızı siz belirleyin, her haberin kaynağını görün. NVIDIA Nemotron-3, Nebius Token Factory ve Tavily ile geliştirilen kişisel haber platformu.',
       description: [
-        'Günümüzde haber takibi sorunlu: sosyal medya akışları öfkeyi öne çıkarıyor, RSS okuyucular ilgilendiğin konuları değil blogları izliyor, aynı ajans haberinin çoğaltılması görüş birliği varmış izlenimi yaratıyor, yapay zeka özetleri ise kaynağı olmayan alıntılar uyduruyor.',
-        'WeOwnFeed ile 7 kategori, 66 alt konu, takip ettiğin kişi ve kurumlar, RSS’i olmayan siteler ve kendi cümlelerinle yazdığın “neden haber okuyorum” niyetinden kişisel bir akış kurarsın. Kümelenen her haber kanıtlarıyla gelir: aynı ajans haberinin kopyaları tek kaynakta toplanır, iddialar Tavily ile üç açıdan araştırılır ve her alıntının kaynakta birebir geçmesi gerekir; geçmiyorsa çıkarılır.',
-        'Nebius Token Factory üzerinde çalışan iki katmanlı NVIDIA Nemotron-3 hattı özetleri, konu etiketlerini, çok kaynaklı sentezi ve günlük bültenleri üretir. Beş Tavily servisinin tamamı (Search, Extract, Map, Crawl, Research) 1.480 satırlık kırılgan bir veri kazıyıcının yerini alır; pgvector üzerinde üç yönlü hibrit RRF araması ve EMA vektör kişiselleştirmesi her kullanıcının akışını şekillendirir.',
+        'Günümüzde güvenilir habere ulaşmak zorlaşıyor. Sosyal medya akışları tepki çeken içerikleri öne çıkarıyor, RSS okuyucular konulara değil sitelere odaklanıyor. Aynı ajans haberinin farklı sitelerde yayımlanması görüş birliği izlenimi yaratıyor, yapay zeka özetleri ise kaynağı olmayan alıntılar içerebiliyor.',
+        'WeOwnFeed ile 7 kategori ve 66 alt konu arasından seçim yapabilir, kişileri, kurumları ve RSS desteği olmayan siteleri takip edebilir, neden haber okuduğunuzu kendi cümlelerinizle belirtebilirsiniz. Aynı ajans haberinin kopyaları tek kaynak sayılır, iddialar Tavily ile üç farklı açıdan araştırılır ve kaynakta birebir yer almayan alıntılar çıkarılır.',
+        'Özetler, konu etiketleri, çok kaynaklı analizler ve günlük bültenler, Nebius Token Factory üzerinde çalışan iki aşamalı NVIDIA Nemotron-3 yapısıyla hazırlanır. Haber toplamada, önceki 1.480 satırlık veri toplama kodunun yerine Tavily’nin beş servisi (Search, Extract, Map, Crawl, Research) kullanılır. pgvector tabanlı üç yönlü hibrit arama (RRF) ve EMA vektörleri, akışı her kullanıcıya göre kişiselleştirir.',
       ],
       links: [
         { label: 'Canlı demo', href: 'https://weownfeed.vercel.app/', icon: 'open_in_new' },
@@ -83,13 +83,13 @@ export const hackathons: HackathonEntry[] = [
     tr: {
       placement: '1. aşama tamamlandı',
       title: 'Havacılıkta Yapay Zeka',
-      tagline: 'Hava araçlarına görmeyi öğretiyoruz. TEKNOFEST Havacılıkta Yapay Zeka Yarışması’nın ilk aşamasını başarıyla tamamlayarak ikinci aşamaya geçtik.',
+      tagline: 'Hava araçlarının görüntüleri anlamlandırmasını sağlayan yapay zeka çalışmamız. TEKNOFEST Havacılıkta Yapay Zeka Yarışması’nın ilk aşamasını başarıyla tamamlayarak ikinci aşamaya geçtik.',
       description: [
-        'TEKNOFEST Havacılıkta Yapay Zeka Yarışması, havacılık sektöründe karşılaşılabilecek sorunlara yenilikçi çözümler sunmayı hedefler. Takımlar, hava aracının yere bakan kamerasından gelen görüntülerle çalışır ve bu görüntüleri anlamlandıran algoritmalar geliştirir.',
-        'Yarışmada üç görev var. Nesne tespiti; taşıtları, insanları, uçan araba park alanlarını ve uçan ambulans iniş alanlarını bulur, alanın inişe uygun olup olmadığına karar verir. Pozisyon kestirimi, konumlama sistemi devre dışı kaldığında aracın nerede olduğunu yalnızca görüntüden hesaplar. Görüntü eşleme ise sistemin daha önce hiç görmediği referans nesneleri farklı kamera, açı ya da irtifadan bile bulur.',
-        'Ön Tasarım Raporumuz jüri değerlendirmesini geçti; böylece ilk aşamayı tamamlayıp ikinci aşama olan Çevrim İçi Yarışma Simülasyonu’na geçtik. Bu süreçte üç görev için de özgün algoritmalar geliştirdik, etiketli veri setleri hazırladık ve modellerimizi eğittik.',
+        'TEKNOFEST Havacılıkta Yapay Zeka Yarışması, havacılık sektöründe karşılaşılabilecek sorunlara yenilikçi çözümler geliştirilmesini amaçlıyor. Takımlar, hava aracının yere bakan kamerasından alınan görüntüleri yorumlayan algoritmalar geliştiriyor.',
+        'Yarışma üç görevden oluşuyor. Nesne tespitinde taşıtlar, insanlar, uçan araba park alanları ve uçan ambulans iniş alanları belirleniyor, alanların inişe uygunluğu değerlendiriliyor. Pozisyon kestiriminde, konumlama sistemi devre dışı kaldığında aracın konumu yalnızca görüntülerden hesaplanıyor. Görüntü eşlemede ise daha önce görülmemiş referans nesneler farklı kamera, açı ve irtifalarda bulunuyor.',
+        'Ön Tasarım Raporumuz jüri değerlendirmesini geçti ve ikinci aşama olan Çevrim İçi Yarışma Simülasyonu’na katılmaya hak kazandık. Bu süreçte üç görev için özgün algoritmalar geliştirdik, etiketli veri setleri hazırladık ve modellerimizi eğittik.',
       ],
-      tags: ['Nesne tespiti', 'Görsel odometri', 'Görsel SLAM', 'Tek örnekle tespit', 'Havacılıkta yapay zeka'],
+      tags: ['Nesne tespiti', 'Görsel odometri', 'Görsel SLAM', 'Tek örnekle nesne tespiti', 'Havacılıkta yapay zeka'],
       links: [
         { label: 'LinkedIn duyurusu', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7475462043622588418', icon: 'campaign' },
       ],
@@ -112,11 +112,11 @@ export const hackathons: HackathonEntry[] = [
     ],
     tr: {
       hackathon: 'Hackathon projesi',
-      tagline: 'Önündeki yolu gören göz. Görme engellilerin yaya yolunu takip etmesine yardımcı olan, telefon kamerasında görüntü işleme ile çalışan mobil uygulama.',
+      tagline: 'Görme engelli bireylerin yaya yolunu takip etmesine yardımcı olan, telefon kamerasıyla çalışan görüntü işleme tabanlı mobil uygulama.',
       description: [
-        'Görme engelli bir yaya için park edilmiş bir bisiklet, bir bank ya da öylece duran biri, hiç beklenmedik anda yolu kapatabilir. Baston ise engeli ancak yakınına gelince fark ettirir.',
-        'WayFinder, telefon kamerasını bir rehbere dönüştürür. Yaya yolunda önünde ne olduğunu gerçek zamanlı tanır, ne kadar uzakta olduğunu tahmin eder ve solda mı, önde mi, sağda mı olduğunu belirler.',
-        'Sonuç, “Solda 2 metre bank” gibi kısa sesli yönlendirmelere dönüşür. En yakın engeller önce söylenir; tehlikeli derecede yakın bir engel varsa konuşma kesilir ve hemen uyarı verilir. Nesne tespiti, Flutter uygulamasının içinde YOLO ile çalışır; Django Channels ile yazılan sunucu da görüntüleri WebSocket üzerinden işler.',
+        'Park edilmiş bir bisiklet, bir bank ya da duran bir kişi, görme engelli bireyler için beklenmedik bir engel oluşturabilir. Baston, bu engelleri ancak yakın mesafede fark etmeyi sağlar.',
+        'WayFinder, telefon kamerasını kullanarak yaya yolundaki nesneleri gerçek zamanlı tanır, uzaklıklarını tahmin eder ve solda, önde ya da sağda olduklarını belirler.',
+        'Bu bilgiler “Solda, 2 metre, bank” gibi kısa sesli yönlendirmelere dönüştürülür. Önce en yakın engeller bildirilir, tehlikeli yakınlıktaki engellerde ise anında uyarı verilir. Nesne tespiti Flutter uygulaması içinde YOLO ile yapılır, görüntüler Django Channels tabanlı sunucuda WebSocket üzerinden işlenir.',
       ],
       tags: ['Görüntü işleme', 'YOLO', 'Flutter', 'Django Channels', 'OpenCV', 'Erişilebilirlik'],
     },

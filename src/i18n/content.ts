@@ -5,12 +5,11 @@ export const site = {
   url: 'https://weownvision.vercel.app',
   github: 'https://github.com/WeOwnVision',
   repo: 'https://github.com/WeOwnVision/Website',
-  twitter: 'https://x.com/WeOwnVision',
-  email: 'contact@weownvision.dev',
+  email: 'weownvision@gmail.com',
 };
 
-const missionEn = 'We are a borderless team building open-source projects and aiming for podiums at global hackathons.';
-const missionTr = 'Global hackathonlarda derece hedefleyen, açık kaynak projeler geliştiren, sınır tanımayan bir ekibiz.';
+const missionEn = 'We aim for podiums at global hackathons, build open-source projects and strive to reach beyond borders.';
+const missionTr = 'Global hackathonlarda derece hedefliyor, açık kaynak projeler geliştiriyor ve sınırların ötesine uzanmayı amaçlıyoruz.';
 
 export const dict = {
   en: {
@@ -25,9 +24,10 @@ export const dict = {
     ],
     statusPill: 'Training for the next hackathon season',
     githubCta: 'GitHub',
+    mailLabel: 'Mail',
+    menu: { primary: 'Primary', button: 'Menu', mobile: 'Mobile' },
     langSwitch: { label: 'TR', href: '/' },
     hero: {
-      pill: 'From anywhere to the global leaderboards',
       focus: [
         { word: 'We Build.', eyebrow: 'Latest hackathon', title: 'Hackathon builds', body: 'our latest hackathon build. Raw data goes in, a working product comes out.', cta: 'See the build', href: '#hackathons' },
         { word: 'We Try.', eyebrow: 'Live from GitHub', title: 'Open source', body: 'what we touched last. Every experiment stays in the open.', cta: 'See the repos', href: '#open-source' },
@@ -38,7 +38,7 @@ export const dict = {
       closeEye: 'Close the eye',
       hint: { mouse: 'Click the eye', touch: 'Tap the eye', openMouse: 'Move to look around, click for the next view', openTouch: 'Drag to look around, tap for next' },
       body: missionEn,
-      primaryCta: 'Explore our builds',
+      primaryCta: 'Projects',
       secondaryCta: 'Open source',
       origin: 'UPLINK_ORIGIN: NO FIXED COORDINATES',
       originLabel: 'ORIGIN: ANYWHERE',
@@ -53,9 +53,8 @@ export const dict = {
       author: 'WOV Core Assembly',
       authorNote: 'From anywhere to the global judges',
       pillars: [
-        { tag: 'PILLAR // ALPHA', icon: 'timer', title: 'Scope Freeze Early', body: 'The user flow, data schema and API contracts are locked in the first hours. After that nothing new enters the repo — everything is polish, error states and deploy.', foot: 'RULE 01: NO FEATURE CREEP' },
-        { tag: 'PILLAR // BETA', icon: 'database', title: 'Real Seed Data Fallbacks', body: 'Sprint speed is never an excuse for broken states. Every endpoint has offline seed data ready, so the demo holds up even when venue Wi-Fi does not.', foot: 'RULE 02: ZERO BROKEN DEMOS' },
-        { tag: 'PILLAR // GAMMA', icon: 'rocket_launch', title: 'CI/CD from Hour One', body: 'Everyone commits to main with automated builds. A public production URL is live from the first commit, so there is no last-minute merge panic.', foot: 'RULE 03: ALWAYS DEPLOYED' },
+        { tag: 'PILLAR // ALPHA', icon: 'database', title: 'Real Seed Data Fallbacks', body: 'Sprint speed is never an excuse for broken states. Every endpoint has offline seed data ready, so the demo holds up even when venue Wi-Fi does not.', foot: 'RULE 01: ZERO BROKEN DEMOS' },
+        { tag: 'PILLAR // BETA', icon: 'rocket_launch', title: 'CI/CD from Hour One', body: 'Everyone commits to main with automated builds. A public production URL is live from the first commit, so there is no last-minute merge panic.', foot: 'RULE 02: ALWAYS DEPLOYED' },
       ],
     },
     contact: {
@@ -68,42 +67,43 @@ export const dict = {
       hubBody: 'Track our repos, sprints and launches as they happen.',
       links: [
         { icon: 'code', label: 'GitHub', meta: '@WeOwnVision', key: 'github' },
-        { icon: 'alternate_email', label: 'X / Twitter', meta: '@WeOwnVision', key: 'twitter' },
       ],
     },
     footer: {
       motto: 'We Build, We Try, We Learn. We Own Vision.',
       about: missionEn,
       commsTitle: 'Comms',
+      status: 'SYS_STATUS: OPTIMAL',
       rights: 'WOV. Source on GitHub.',
     },
   },
   tr: {
-    htmlTitle: 'WeOwnVision — Global Hackathon Ekibi',
+    htmlTitle: 'WeOwnVision — Hackathon ve Açık Kaynak Ekibi',
     description: missionTr,
     nav: [
       { label: 'Hackathonlar', href: '#hackathons' },
-      { label: 'Güncellemeler', href: '#updates' },
+      { label: 'Paylaşımlar', href: '#updates' },
       { label: 'Açık Kaynak', href: '#open-source' },
-      { label: 'Hikaye', href: '#manifesto' },
+      { label: 'Hakkımızda', href: '#manifesto' },
       { label: 'İletişim', href: '#contact' },
     ],
-    statusPill: 'Yeni hackathon sezonuna hazırlanıyoruz',
+    statusPill: 'Yeni hackathonlara hazırlanıyoruz',
     githubCta: 'GitHub',
+    mailLabel: 'E-posta',
+    menu: { primary: 'Ana menü', button: 'Menü', mobile: 'Mobil menü' },
     langSwitch: { label: 'EN', href: '/en/' },
     hero: {
-      pill: 'Her yerden küresel sıralamalara',
       focus: [
-        { word: 'Üretiyoruz.', eyebrow: 'Son hackathon', title: 'Hackathon projeleri', body: 'son hackathon projemiz. Ham veri girer, çalışan ürün çıkar.', cta: 'Projeyi gör', href: '#hackathons' },
-        { word: 'Deniyoruz.', eyebrow: 'Canlı depolar', title: 'Açık kaynak', body: 'en son üzerinde çalıştığımız depo. Her denememiz açık.', cta: 'Depoları gör', href: '#open-source' },
-        { word: 'Öğreniyoruz.', eyebrow: 'Kazansak da kaybetsek de', title: 'Her hackathon bir ders', body: 'öğrendiğimizi açık kaynak olarak paylaşıyoruz.', cta: 'Hikayemizi oku', href: '#manifesto' },
+        { word: 'Üretiyoruz.', eyebrow: 'Son hackathon', title: 'Hackathon projeleri', body: 'fikirden çalışan bir ürüne dönüşen son projemiz.', cta: 'Projeyi gör', href: '#hackathons' },
+        { word: 'Deniyoruz.', eyebrow: 'GitHub depoları', title: 'Açık kaynak', body: 'üzerinde en son çalıştığımız depo. Kodlarımız herkese açık.', cta: 'Depoları incele', href: '#open-source' },
+        { word: 'Öğreniyoruz.', eyebrow: 'Sonuç ne olursa olsun', title: 'Her hackathon yeni bir deneyim', body: 'öğrendiklerimizi açık kaynak olarak paylaşıyoruz.', cta: 'Ekibi tanıyın', href: '#manifesto' },
       ],
       learn: { lines: ['Kazansak da', 'kaybetsek de', 'öğreniyoruz.'], texture: 'dene öğren paylaş tekrarla ' },
-      eyeLabel: 'Gözün içinden bak: Üretiyoruz, Deniyoruz, Öğreniyoruz',
-      closeEye: 'Gözü kapat',
-      hint: { mouse: 'Göze tıkla', touch: 'Göze dokun', openMouse: 'Gezdirerek bak, sıradaki için tıkla', openTouch: 'Sürükleyerek bak, sıradaki için dokun' },
+      eyeLabel: 'Gözü aç: Üretiyoruz, Deniyoruz, Öğreniyoruz',
+      closeEye: 'Kapat',
+      hint: { mouse: 'Göze tıklayın', touch: 'Göze dokunun', openMouse: 'Fareyle gezinin, sonraki için tıklayın', openTouch: 'Sürükleyin, sonraki için dokunun' },
       body: missionTr,
-      primaryCta: 'Projelerimizi keşfet',
+      primaryCta: 'Projeler',
       secondaryCta: 'Açık kaynak',
       origin: 'UPLINK_ORIGIN: NO FIXED COORDINATES',
       originLabel: 'ORIGIN: ANYWHERE',
@@ -113,34 +113,33 @@ export const dict = {
     },
     manifesto: {
       index: '04 //',
-      eyebrow: 'Köken protokolü',
-      quote: '“Coğrafya artık bir bahane değil. İnternet bağlantın, takıntılı bir merakın ve açlığın varsa, tüm evrene erişimin var.”',
-      author: 'WOV Çekirdek Ekibi',
-      authorNote: 'Her yerden küresel jürilere',
+      eyebrow: 'Hakkımızda',
+      quote: '“Coğrafya artık bir engel değil. Merak, kararlılık ve bir internet bağlantısıyla dünyanın her yerinden üretmek mümkün.”',
+      author: 'WOV Ekibi',
+      authorNote: 'We Own Vision',
       pillars: [
-        { tag: 'PILLAR // ALPHA', icon: 'timer', title: 'Erken Kapsam Dondurma', body: 'Kullanıcı akışı, veri şeması ve API sözleşmeleri ilk saatlerde kilitlenir. Sonrasında depoya yeni özellik girmez — gerisi cila, hata durumları ve dağıtım.', foot: 'KURAL 01: KAPSAM KAYMASI YOK' },
-        { tag: 'PILLAR // BETA', icon: 'database', title: 'Gerçek Veri ve Yedekler', body: 'Hız, bozuk ekranların mazereti olamaz. Her uç noktanın çevrimdışı yedek verisi hazırdır; salonun Wi-Fi\'ı çökse bile demo ayakta kalır.', foot: 'KURAL 02: BOZUK DEMO YOK' },
-        { tag: 'PILLAR // GAMMA', icon: 'rocket_launch', title: 'İlk Saatten CI/CD', body: 'Herkes otomatik derlemeyle main\'e commit atar. İlk commit\'ten itibaren canlı bir adres vardır; son dakika merge paniği yaşanmaz.', foot: 'KURAL 03: HER ZAMAN YAYINDA' },
+        { tag: 'İLKE 01', icon: 'database', title: 'Kesintisiz Sunum', body: 'Projelerimizin sunum sırasında sorunsuz çalışmasını önemsiyoruz. Olası bağlantı sorunlarına karşı yedek verilerimizi önceden hazırlıyoruz.', foot: 'HER KOŞULDA ÇALIŞAN DEMO' },
+        { tag: 'İLKE 02', icon: 'rocket_launch', title: 'İlk Saatten Yayında', body: 'Projelerimizi ilk saatten itibaren yayına alıyor, her değişikliği otomatik olarak güncelliyoruz. Böylece son dakika sorunlarının önüne geçiyoruz.', foot: 'OTOMATİK YAYIN' },
       ],
     },
     contact: {
-      eyebrow: 'İş birliği & sponsorluk',
-      title: 'Hackathon\'a Değer Bir Problemin mi Var?',
-      body: 'Hackathon davetlerine, takım sponsorluklarına ve iş birliklerine açığız. API\'nı, SDK\'nı ya da zor problemini getir; çalışan bir vitrine dönüştürelim.',
-      cta: 'WOV\'a e-posta gönder',
+      eyebrow: 'İş birliği ve sponsorluk',
+      title: 'Birlikte Çalışalım',
+      body: 'Hackathon davetlerine, sponsorluklara ve iş birliklerine açığız. Bir projeniz ya da çözüm aradığınız bir konu varsa bize yazabilirsiniz.',
+      cta: 'E-posta gönder',
       note: 'Her mesajı okuyoruz.',
-      hubTitle: 'Üretimi takip et',
-      hubBody: 'Depolarımızı, sprintlerimizi ve lansmanlarımızı anlık takip et.',
+      hubTitle: 'Bizi Takip Edin',
+      hubBody: 'Projelerimizi ve güncel çalışmalarımızı GitHub üzerinden takip edebilirsiniz.',
       links: [
         { icon: 'code', label: 'GitHub', meta: '@WeOwnVision', key: 'github' },
-        { icon: 'alternate_email', label: 'X / Twitter', meta: '@WeOwnVision', key: 'twitter' },
       ],
     },
     footer: {
       motto: 'Üretiyoruz, Deniyoruz, Öğreniyoruz. We Own Vision.',
       about: missionTr,
       commsTitle: 'İletişim',
-      rights: 'WOV. Kaynak kodu GitHub\'da.',
+      status: '',
+      rights: 'We Own Vision. Kaynak kodu GitHub’da.',
     },
   },
 } as const;

@@ -19,7 +19,7 @@ export default {
         'outline-variant': '#4f453a',
         primary: '#f0be80',
         'on-primary': '#462a00',
-        'primary-container': '#c3955b',
+        'primary-container': 'rgb(var(--gold) / <alpha-value>)',
         'primary-fixed': '#ffddb7',
         secondary: '#ffb68c',
         'secondary-container': '#753401',

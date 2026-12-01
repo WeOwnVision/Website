@@ -10,7 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const ui = {
   en: { eyebrow: 'From LinkedIn', title: 'Latest Updates', follow: 'Follow on LinkedIn →', read: 'Read on LinkedIn', empty: 'Our latest posts live on LinkedIn.' },
-  tr: { eyebrow: 'LinkedIn\'den', title: 'Son Paylaşımlar', follow: 'LinkedIn\'de takip et →', read: 'LinkedIn\'de oku', empty: 'En güncel paylaşımlarımız LinkedIn\'de.' },
+  tr: { eyebrow: 'LinkedIn', title: 'Son Paylaşımlar', follow: 'LinkedIn’de takip et →', read: 'LinkedIn’de oku', empty: 'Güncel paylaşımlarımızı LinkedIn sayfamızda bulabilirsiniz.' },
 }[locale];
 
 // Baked in at build time so posts show even without JS; refreshed live from /api/linkedin.json below.

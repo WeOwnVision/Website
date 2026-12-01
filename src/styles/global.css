@@ -4,9 +4,11 @@
 
 @layer base {
   /* Small labels are bumped up on phones so nothing drops below 11px. */
-  :root { --label-sm: 11px; --label-md: 13px; --header-h: 4rem; --gutter-x: 1.25rem; }
+  /* color-scheme stops phones from applying their own forced dark mode on top of the site.
+     --gold is lighter on phones, where the desktop cognac reads as dark orange. */
+  :root { color-scheme: dark; --gold: 240 190 128; --label-sm: 11px; --label-md: 13px; --header-h: 4rem; --gutter-x: 1.25rem; }
   @media (min-width: 768px) {
-    :root { --label-sm: 10px; --label-md: 12px; --header-h: 5rem; --gutter-x: 1.5rem; }
+    :root { --gold: 195 149 91; --label-sm: 10px; --label-md: 12px; --header-h: 5rem; --gutter-x: 1.5rem; }
   }
   @media (min-width: 1024px) {
     :root { --gutter-x: 4rem; }
