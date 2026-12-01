@@ -28,7 +28,7 @@ const panels = t.focus.map((f, i) => ({
 }));
 ---
 
-<section id="hero" class="hero relative overflow-hidden section-x flex flex-col items-center justify-center pt-space-md pb-space-xl md:pb-16">
+<section id="hero" class="hero relative overflow-hidden section-x flex flex-col items-center justify-center pt-space-md pb-space-lg">
   <!-- Hollow logo, drawn by the script to fit the hero. The stacked copies shift with the gaze and give it depth. -->
   <svg data-frames class="absolute inset-0 w-full h-full pointer-events-none" fill="none" stroke-linejoin="miter" aria-hidden="true">
     <defs>
@@ -83,7 +83,7 @@ const panels = t.focus.map((f, i) => ({
     <svg data-outline class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"><path fill="none" stroke="#f0be80" stroke-width="2" stroke-linejoin="round" opacity="0" /></svg>
   </button>
 
-    <!-- The big eye sits between the two halves: WE OWN (eye) VISION. The O of OWN is the logo's O with its own small eye. -->
+    <!-- Sits right under the big eye; the script centres the pair as one group. The O of OWN is the logo's O with its own small eye. -->
     <h1 data-display class="display text-on-surface" aria-label="We Own Vision">
       <span aria-hidden="true" class="line line-a"><span>WE</span> <span class="own"><svg data-small viewBox="0 0 150 200" class="glyph">
         <defs><clipPath id="wovSmallAlmond"><path data-small-clip d="M13 100C41.5 65.3 108.5 65.3 137 100C108.5 134.7 41.5 134.7 13 100Z" /></clipPath></defs>
@@ -151,14 +151,12 @@ const panels = t.focus.map((f, i) => ({
 
   /* Darkens the frames behind the copy only, so the letters stay visible at the sides. */
   .veil { left: 50%; bottom: 0; width: 100%; height: 46%; transform: translateX(-50%); background: linear-gradient(to top, #121316 80%, transparent); }
-  /* Positioned on the eye (--eye-y, --gap come from the script). Phones stack: WE OWN / eye / VISION. */
-  .display { position: absolute; left: 50%; top: var(--eye-y, 50%); width: 100vw; transform: translate(-50%, -50%); pointer-events: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(48px, 17.5vw, 120px); line-height: 1; letter-spacing: -0.02em; display: grid; grid-template-rows: 1fr 1fr; row-gap: var(--gap, 110px); justify-items: center; }
+  /* --head-y comes from the script. Phones break into two lines. */
+  .display { position: absolute; left: 50%; top: var(--head-y, 55%); width: 100vw; transform: translateX(-50%); pointer-events: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(46px, 17.5vw, 120px); line-height: 1; letter-spacing: -0.02em; display: flex; flex-direction: column; align-items: center; }
   @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
     .scene { min-height: 190px; }
     .veil { width: min(1000px, 100%); height: var(--veil, 46%); background: linear-gradient(to right, transparent, #121316 22%, #121316 78%, transparent); opacity: 0.94; -webkit-mask-image: linear-gradient(transparent, #000 48px); mask-image: linear-gradient(transparent, #000 48px); }
-    .display { grid-template-rows: none; grid-template-columns: 1fr 1fr; column-gap: var(--gap, 31vw); row-gap: 0; font-size: min(7.2vw, 128px); }
-    .line-a { justify-self: end; }
-    .line-b { justify-self: start; }
+    .display { flex-direction: row; justify-content: center; column-gap: 0.26em; font-size: min(8vw, 13.5svh, 128px); }
   }
   .line { white-space: nowrap; }
   .own { white-space: nowrap; }
@@ -246,10 +244,14 @@ const panels = t.focus.map((f, i) => ({
     const top = wide ? 24 : 14;
     const sx = (heroW - pad * 2) / 416;
     eyeA = 48.5 * sx;
-    // Eye, O and screen share one centre; on short screens the whole box shrinks around it.
+    // On short screens the whole box shrinks around the group.
     const sceneEnd = stageY + H;
-    const lidRoom = Math.min(eyeA * 0.44, 90);
-    const centre = wide ? Math.min(hr.height / 2, sceneEnd - lidRoom - 4) : (top + sceneEnd) / 2;
+    // Eye + headline are one group: centred on screen, and the logo is centred around the group.
+    eyeB = Math.min(eyeA * 0.44, 90, H * 0.17);
+    const headH = display.offsetHeight;
+    const gap = Math.max(headH * (wide ? 0.1 : 0.08), 8);
+    const group = eyeB * 2 + gap + headH;
+    const centre = wide ? Math.min(hr.height / 2, sceneEnd - group / 2) : (top + sceneEnd) / 2;
     const height = 2 * (centre - top);
     const sy = height / 235.5;
     // W is slightly narrower and V slightly wider than in the logo, so the O lands exactly in the middle.
@@ -269,13 +271,11 @@ const panels = t.focus.map((f, i) => ({
     ].join(''));
 
     ex = (ol + or) / 2 - stageX;
-    ey = centre - stageY;
-    eyeB = Math.min(eyeA * 0.44, 90, wide ? 90 : H * 0.17);
+    ey = centre - group / 2 + eyeB - stageY;
     const sceneEl = $<HTMLElement>('[data-scene]');
     // The veil starts right below the scene, so the eye and its slot stay crisp.
     hero.style.setProperty('--veil', `${Math.round(hr.height - sceneEnd + 12)}px`);
-    sceneEl.style.setProperty('--eye-y', `${ey}px`);
-    sceneEl.style.setProperty('--gap', `${wide ? or - ol + 36 : Math.max(eyeB * 2 + 28, 70)}px`);
+    sceneEl.style.setProperty('--head-y', `${ey + eyeB + gap}px`);
     const inset = 39 * Math.min(sy, sx * 1.3);
     slot = { l: +X(326), r: +X(357), t: ot + inset, b: ob - inset };
     const tr = small.getBoundingClientRect();
